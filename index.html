@@ -4067,9 +4067,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "his crew id: 738563 name: Pavan Kesarbai Sinha",
-    time: "03:02 PM",
-    date: "14 Nov 2026"
+    preview: "rest depends on her proficiency....",
+    time: "10:32 PM",
+    date: "2 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -4249,7 +4249,29 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "okay i will call you.", "time": "08:41 PM"},
     {"direction": "incoming", "text": "Hey Rishabh, I have a meeting with CEO.", "time": "03:02 PM", "date": "14 Nov 2026"},
     {"direction": "incoming", "text": "I am giving you head of the IOCC crew ID you can communicate.", "time": "03:02 PM"},
-    {"direction": "incoming", "text": "his crew id: 738563 name: Pavan Kesarbai Sinha", "time": "03:02 PM"}
+    {"direction": "incoming", "text": "his crew id: 738563 name: Pavan Kesarbai Sinha", "time": "03:02 PM"},
+    {"direction": "outgoing", "text": "Hey Swati.", "time": "09:26 PM", "date": "2 Dec 2026"},
+    {"direction": "incoming", "text": "Hey Rishabh how are you?", "time": "10:11 PM"},
+    {"direction": "outgoing", "text": "I got the news over Akanksha’s. What was the point of giving the interview if they were not in mood to take her in?", "time": "10:15 PM"},
+    {"direction": "incoming", "text": "See captain, she holds HR experience and Pavan's team can't think she is fit for their crew.", "time": "10:16 PM"},
+    {"direction": "incoming", "text": "Well, i suggest you to tell her to wait for our HR hiring drive in future.", "time": "10:16 PM"},
+    {"direction": "incoming", "text": "She can apply there.", "time": "10:17 PM"},
+    {"direction": "outgoing", "text": "But initially you had said that you can consider her for the SPA role. And now this? Even she gave interview with her potential and passed it! Then why?", "time": "10:18 PM"},
+    {"direction": "incoming", "text": "Yes and i forwarded her to the team. I commited to what i said.", "time": "10:21 PM"},
+    {"direction": "incoming", "text": "Pavan's team declined it was their business.", "time": "10:21 PM"},
+    {"direction": "outgoing", "text": "But it had caused time of her. If it was a straight ‘no’ then they could have mailed her mid November. This waisted her a month.", "time": "10:22 PM"},
+    {"direction": "incoming", "text": "Captain for senior roles, Air India corporate teams even take 5 months.", "time": "10:23 PM"},
+    {"direction": "incoming", "text": "So sorry but she and you can't complain over this.", "time": "10:23 PM"},
+    {"direction": "incoming", "text": "We are team of professional and we employ someone after complete evaluation of candidate's abilities and stability.", "time": "10:23 PM"},
+    {"direction": "incoming", "text": "I am not saying she is not good. But she can apply for different field like HR with us our subsidiary stream...", "time": "10:23 PM"},
+    {"direction": "outgoing", "text": "So Swati can i expect for future you will aid of her employment with us for HR profile?", "time": "10:27 PM"},
+    {"direction": "incoming", "text": "Yes. who won't love to have a bonus😅", "time": "10:28 PM"},
+    {"direction": "incoming", "text": "By the way is she the one?", "time": "10:28 PM"},
+    {"direction": "incoming", "text": "Just asking... captain", "time": "10:29 PM"},
+    {"direction": "outgoing", "text": "Yes yes… she is the one☺️", "time": "10:31 PM"},
+    {"direction": "incoming", "text": "Oh okay now i got it.", "time": "10:32 PM"},
+    {"direction": "incoming", "text": "ok from further onwards i will give her priority to take her in...", "time": "10:32 PM"},
+    {"direction": "incoming", "text": "rest depends on her proficiency. I am suggesting wherever she is employed now, acquire good experience so that she can be fully ready for us.", "time": "10:32 PM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -6647,8 +6669,57 @@ function cancelBid(bidId){
 /* ==========================================================================
    CHAT
    ========================================================================== */
+function parseChatDateTimeMs(dateStr, timeStr){
+  const ref = new Date(TODAY);
+  let y = ref.getFullYear(), m = ref.getMonth(), d = ref.getDate();
+  const rawDate = String(dateStr || "").trim();
+  if (/^yesterday$/i.test(rawDate)){
+    const yd = new Date(y, m, d - 1);
+    y = yd.getFullYear(); m = yd.getMonth(); d = yd.getDate();
+  } else if (rawDate && !/^today$/i.test(rawDate)){
+    const months = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+    const dm = rawDate.match(/^(\d{1,2})\s+([A-Za-z]{3})(?:\s+(\d{4}))?$/);
+    if (dm && months[dm[2].toLowerCase()] !== undefined){
+      d = Number(dm[1]);
+      m = months[dm[2].toLowerCase()];
+      if (dm[3]) y = Number(dm[3]);
+    } else {
+      const parsed = Date.parse(rawDate);
+      if (!Number.isNaN(parsed)){
+        const pd = new Date(parsed);
+        y = pd.getFullYear(); m = pd.getMonth(); d = pd.getDate();
+      }
+    }
+  }
+  let hh = 0, mm = 0;
+  const tm = String(timeStr || "").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if (tm){
+    hh = Number(tm[1]);
+    mm = Number(tm[2]);
+    const mer = (tm[3] || "").toUpperCase();
+    if (mer === "PM" && hh < 12) hh += 12;
+    if (mer === "AM" && hh === 12) hh = 0;
+  }
+  return new Date(y, m, d, hh, mm, 0, 0).getTime();
+}
+
+function getChatLatestTimestampMs(chat, index){
+  if (chat && typeof chat.lastTimestampMs === "number") return chat.lastTimestampMs;
+  const msgs = CHAT_MESSAGES[index] || [];
+  let latestDate = chat && chat.date ? chat.date : "";
+  for (let i = 0; i < msgs.length; i++){
+    if (msgs[i].date) latestDate = msgs[i].date;
+  }
+  const lastMsg = msgs[msgs.length - 1];
+  const dateToUse = (chat && chat.date) || latestDate;
+  const timeToUse = (chat && chat.time) || (lastMsg && lastMsg.time) || "";
+  return parseChatDateTimeMs(dateToUse, timeToUse);
+}
+
 function renderChat(){
-  const orderedChats = CHATS.map((chat, index) => ({ chat, index }));
+  const orderedChats = CHATS
+    .map((chat, index) => ({ chat, index, ts: getChatLatestTimestampMs(chat, index) }))
+    .sort((a, b) => (b.ts - a.ts) || (a.index - b.index));
   document.getElementById("chat-list").innerHTML = orderedChats.map(({ chat: c, index }) => `
     <div class="chat-row" role="button" tabindex="0" onclick="openChat(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChat(${index})}">
       <div class="chat-avatar">${c.photo ? `<img src="${c.photo}" alt="${escapeChatText(c.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : c.initials}</div>
@@ -6761,10 +6832,13 @@ function sendChatMessage(event){
   const input = document.getElementById("chat-message-input");
   const text = input.value.trim();
   if (!text) return;
-  CHAT_MESSAGES[activeChatIndex].push({ direction:"outgoing", text, time:currentChatTime() });
+  const nowTime = currentChatTime();
+  CHAT_MESSAGES[activeChatIndex].push({ direction:"outgoing", text, time:nowTime });
   if (CHATS[activeChatIndex]){
     CHATS[activeChatIndex].preview = text;
-    CHATS[activeChatIndex].time = currentChatTime();
+    CHATS[activeChatIndex].time = nowTime;
+    CHATS[activeChatIndex].date = "Today";
+    CHATS[activeChatIndex].lastTimestampMs = Date.now();
   }
   input.value = "";
   renderChatInbox();
@@ -6772,12 +6846,20 @@ function sendChatMessage(event){
 }
 function sendChatAttachments(event){
   const files = Array.from(event.target.files || []);
+  const nowTime = currentChatTime();
   files.forEach(file => {
     const kind = file.type.startsWith("image/") ? "image" : file.type.startsWith("video/") ? "video" : file.type.startsWith("audio/") ? "audio" : "file";
     CHAT_MESSAGES[activeChatIndex].push({
-      direction:"outgoing", kind, name:file.name, size:Math.round(file.size/1024) + " KB", url:URL.createObjectURL(file), time:currentChatTime()
+      direction:"outgoing", kind, name:file.name, size:Math.round(file.size/1024) + " KB", url:URL.createObjectURL(file), time:nowTime
     });
   });
+  if (files.length && CHATS[activeChatIndex]){
+    const lastFile = files[files.length - 1];
+    CHATS[activeChatIndex].preview = lastFile.name || "Attachment";
+    CHATS[activeChatIndex].time = nowTime;
+    CHATS[activeChatIndex].date = "Today";
+    CHATS[activeChatIndex].lastTimestampMs = Date.now();
+  }
   event.target.value = "";
   if (files.length) renderChatInbox();
 }
