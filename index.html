@@ -421,6 +421,13 @@ input{ font-family:inherit; }
   display:inline-flex; align-items:center; gap:6px; background:#F59E0B; color:#000000;
   font-size:11.5px; font-weight:700; padding:5px 12px; border-radius:16px;
 }
+#app-root .published-badge{
+  display:inline-flex; align-items:center; gap:5px; background:#DCFCE7; color:#15803D;
+  font-size:11px; font-weight:700; padding:4px 10px; border-radius:16px;
+}
+:root[data-theme="dark"] #app-root .published-badge{
+  background:#052E16; color:#86EFAC;
+}
 
 /* Calendar Days and Week Rows */
 #app-root .cal-days{
@@ -1248,9 +1255,15 @@ input{ font-family:inherit; }
 .mb-status-pill.pending{ background:#FEF3C7; color:#92400E; }
 .mb-status-pill.approved{ background:#D1FAE5; color:#065F46; }
 .mb-status-pill.declined{ background:#FEE2E2; color:#991B1B; }
+.mb-status-pill.posted{ background:#DBEAFE; color:#1D4ED8; }
 :root[data-theme="dark"] .mb-status-pill.pending{ background:#451A03; color:#FCD34D; }
 :root[data-theme="dark"] .mb-status-pill.approved{ background:#052E16; color:#6EE7B7; }
 :root[data-theme="dark"] .mb-status-pill.declined{ background:#450A0A; color:#FCA5A5; }
+:root[data-theme="dark"] .mb-status-pill.posted{ background:#1E3A8A; color:#93C5FD; }
+.ot-badge.posted-by-me{ background:#DBEAFE; color:#1D4ED8; }
+:root[data-theme="dark"] .ot-badge.posted-by-me{ background:#1E3A8A; color:#93C5FD; }
+.ot-trade-posted{ background:#EFF6FF !important; color:#1E40AF !important; border:1px solid #BFDBFE; }
+:root[data-theme="dark"] .ot-trade-posted{ background:rgba(30,58,138,0.28) !important; color:#BFDBFE !important; border-color:rgba(59,130,246,0.35); }
 .mb-meta{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; font-size:11px; color:var(--ink-muted); }
 .mb-meta span{ display:flex; align-items:center; gap:3px; }
 .mb-submitted{ margin-top:6px; font-size:10.5px; color:var(--ink-muted); }
@@ -1945,40 +1958,45 @@ body{ background:var(--bg-outer); }
 #app-root .cal-cell.selected .cal-num{
   color: #FFFFFF !important;
 }
-#app-root .cal-cell.selected.selected-pair-start{
-  border-top-right-radius: 0 !important;
-  border-bottom-right-radius: 0 !important;
-}
-#app-root .cal-cell.selected.selected-pair-start .cal-num{
+#app-root .cal-cell.selected.selected-active .cal-num,
+#app-root .cal-cell.selected.selected-pair-start.selected-active .cal-num{
   background: #FFFFFF !important;
   color: #1E293B !important;
-  width: 24px !important;
-  height: 24px !important;
-  border-radius: 50% !important;
+  min-width: 28px !important;
+  height: 22px !important;
+  padding: 0 7px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 9999px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   margin: 0 auto !important;
   font-weight: 700 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.16) !important;
+  box-sizing: border-box !important;
+}
+#app-root .cal-cell.selected.selected-pair-start{
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+#app-root .cal-cell.selected.selected-pair-middle{
+  background: #475569 !important;
+  border-radius: 0 !important;
 }
 #app-root .cal-cell.selected.selected-pair-end{
   background: #475569 !important;
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
 }
-#app-root .cal-cell.selected.selected-pair-end .cal-num{
-  color: #FFFFFF !important;
-  background: transparent !important;
-}
-:root[data-theme="dark"] #app-root .cal-cell.selected{
-  background: #3B4D63 !important;
-}
-:root[data-theme="dark"] #app-root .cal-cell.selected.selected-pair-start .cal-num{
-  background: #FFFFFF !important;
-  color: #0F172A !important;
-}
+:root[data-theme="dark"] #app-root .cal-cell.selected,
+:root[data-theme="dark"] #app-root .cal-cell.selected.selected-pair-middle,
 :root[data-theme="dark"] #app-root .cal-cell.selected.selected-pair-end{
   background: #3B4D63 !important;
+}
+:root[data-theme="dark"] #app-root .cal-cell.selected.selected-active .cal-num,
+:root[data-theme="dark"] #app-root .cal-cell.selected.selected-pair-start.selected-active .cal-num{
+  background: #FFFFFF !important;
+  color: #0F172A !important;
 }
 :root #app-root .cal-cell.roster-suspended,
 :root #app-root .cal-cell.roster-suspended:hover,
@@ -2617,7 +2635,7 @@ body{ background:var(--bg-outer); }
         </button>
         <button class="bid-tab" id="bid-tab-mybids" onclick="switchBidTab('mybids')">
           My Bids
-          <span class="bid-count-pill" id="bid-mybids-count">2</span>
+          <span class="bid-count-pill" id="bid-mybids-count">3</span>
         </button>
       </div>
 
@@ -4268,8 +4286,38 @@ const MY_BIDS = [
     id:"MB002", refId:"OT007", flightNums:["AI173","AI174"], sector:"DEL–SFO–DEL",
     startDate:"2026-10-12", aircraft:"B777-200LR", credit:"33h 40m",
     status:"pending", submittedOn:"2026-09-19"
+  },
+  {
+    id:"MB003", refId:"OT008", flightNums:["AI 308","AI 309"], sector:"DEL–MEL–DEL",
+    startDate:"2026-12-28", aircraft:"B787-8", credit:"25h 05m",
+    layover:"Melbourne Central Business District (CBD) · 27h 40m",
+    status:"posted", submittedOn:"2026-12-10"
   }
 ];
+
+OPEN_TIME.unshift({
+  id:"OT008",
+  flightNums:["AI 308","AI 309"],
+  route:["DEL","MEL","DEL"],
+  startDate:"2026-12-28",
+  endDate:"2026-12-30",
+  depTime:"02:35",
+  arrTime:"08:50+2",
+  duration:"54h 15m pairing",
+  aircraft:"B787-8",
+  type:"intl",
+  rank:"fo",
+  slots:1,
+  totalSlots:1,
+  pairing:"P-308/309",
+  sector:"DEL–MEL–DEL",
+  credit:"25h 05m",
+  layover:"Melbourne Central Business District (CBD)",
+  layoverHrs:"27h 40m",
+  airline:"Air India",
+  postedByMe:true,
+  tradeNote:"Posted for Bidding by FO Rishabh Tripathi · 28–30 Dec DEL–MEL–DEL with Melbourne CBD Layover"
+});
 
 /* ---- Mock chat threads ---------------------------------------------------*/
 const CHATS = [
@@ -5350,14 +5398,17 @@ function buildCalendarGrid(monthDate, opts){
 
 function renderMonthBlockHTML(year, month){
   const label = new Date(year, month, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
-  const isUnpublished = (year > 2026 || (year === 2026 && month > 10)); // Dec 2026+
+  const isUnpublished = (year > 2026); // Jan 2027+
+  const isPublishedHighlight = (year === 2026 && month === 11); // Dec 2026
   const gridHtml = buildCalendarGrid(new Date(year, month, 1), {
     selected: scheduleSelectedDate,
     eventsMap: SCHEDULE,
     showFlightSpans: true,
     isUnpublished: isUnpublished
   });
-  const badgeHtml = isUnpublished ? `<span class="unpublished-badge"><i class="fa-solid fa-triangle-exclamation"></i> Unpublished roster</span>` : "";
+  const badgeHtml = isUnpublished
+    ? `<span class="unpublished-badge"><i class="fa-solid fa-triangle-exclamation"></i> Unpublished roster</span>`
+    : (isPublishedHighlight ? `<span class="published-badge"><i class="fa-solid fa-circle-check"></i> Published</span>` : "");
 
   return `
     <div class="cal-month-block" data-year="${year}" data-month="${month}">
@@ -5570,13 +5621,88 @@ function escapeQuotes(str){
   return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
 }
 
+function adjacentScheduleDate(dateStr, offset){
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d + offset);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+
+function getFlightPairingDates(dateStr){
+  if (!dateStr || isRosterSuspended(dateStr)) return [dateStr];
+  const events = SCHEDULE[dateStr] || [];
+  const hasFlight = events.some(e => e.type === "flight");
+  const hasLayover = events.some(e => e.type === "layover");
+  const cont = events.find(e => e.type === "flight" && e.continuation && e.continuesFrom);
+
+  // If this day is a continuation arrival, start from its origin date
+  let anchor = cont && cont.continuesFrom ? cont.continuesFrom : dateStr;
+
+  // If this day is "off" rest from an incoming +1 flight the day before, include both days
+  if (!hasFlight && !hasLayover){
+    const isIncomingRest = events.some(e => e.type === "off" && e.note && /incoming/i.test(e.note));
+    if (isIncomingRest){
+      const prev = adjacentScheduleDate(dateStr, -1);
+      const prevEvents = SCHEDULE[prev] || [];
+      if (prevEvents.some(e => e.type === "flight" && e.arrTime && e.arrTime.includes("+1"))){
+        return [prev, dateStr];
+      }
+    }
+    return [dateStr];
+  }
+
+  // If this day is a layover or return flight preceded by a layover, walk back to the start of the pairing
+  if (hasLayover || hasFlight){
+    let cursor = anchor;
+    while (true){
+      const prev = adjacentScheduleDate(cursor, -1);
+      const curEvents = SCHEDULE[cursor] || [];
+      const prevEvents = SCHEDULE[prev] || [];
+      const curIsLayover = curEvents.some(e => e.type === "layover");
+      const prevHasLayover = prevEvents.some(e => e.type === "layover");
+      const prevHasFlight = prevEvents.some(e => e.type === "flight");
+      if ((curIsLayover && (prevHasFlight || prevHasLayover)) || (!curIsLayover && prevHasLayover)){
+        cursor = prev;
+      } else {
+        break;
+      }
+    }
+    anchor = cursor;
+  }
+
+  // Walk forward from anchor through all connected pairing days (overnight +1, continuation, layover, return flight)
+  const group = [anchor];
+  let cur = anchor;
+  for (let step = 0; step < 7; step++){
+    const curEvents = SCHEDULE[cur] || [];
+    const next = adjacentScheduleDate(cur, 1);
+    const nextEvents = SCHEDULE[next] || [];
+    if (!nextEvents.length || isRosterSuspended(next)) break;
+
+    const curHasNextPlus1 = curEvents.some(e => e.type === "flight" && e.arrTime && e.arrTime.includes("+1"));
+    const curHasLayover = curEvents.some(e => e.type === "layover");
+    const curHasFlight = curEvents.some(e => e.type === "flight");
+    const nextHasCont = nextEvents.some(e => e.type === "flight" && e.continuation && e.continuesFrom === cur);
+    const nextIsIncomingRest = nextEvents.some(e => e.type === "off" && e.note && /incoming/i.test(e.note));
+    const nextHasLayover = nextEvents.some(e => e.type === "layover");
+    const nextHasFlight = nextEvents.some(e => e.type === "flight");
+
+    if (nextHasCont || (curHasNextPlus1 && nextIsIncomingRest) || ((curHasFlight || curHasLayover) && nextHasLayover) || (curHasLayover && nextHasFlight)){
+      group.push(next);
+      cur = next;
+    } else {
+      break;
+    }
+  }
+  return group;
+}
+
 function restoreScheduleSelection(){
   const container = document.getElementById("sched-cal-scroll");
   if (!container) return;
 
   // Clear any stale selection/pairing from every rendered month.
   container.querySelectorAll(".cal-cell.selected").forEach(cell => {
-    cell.classList.remove("selected", "selected-pair-start", "selected-pair-end");
+    cell.classList.remove("selected", "selected-active", "selected-pair-start", "selected-pair-middle", "selected-pair-end");
   });
   container.querySelectorAll(".week-detail-slot").forEach(slot => {
     slot.classList.add("hidden");
@@ -5589,26 +5715,20 @@ function restoreScheduleSelection(){
   const selected = container.querySelector(`.cal-cell[data-date="${scheduleSelectedDate}"]`);
   if (!selected) return;
 
-  // Check general overnight flight pairings
-  const events = SCHEDULE[scheduleSelectedDate] || [];
-  const cont = events.find(e => e.type === "flight" && e.continuation && e.continuesFrom);
-  const hasNext = events.find(e => e.type === "flight" && e.arrTime && e.arrTime.includes("+1"));
-  if (isRosterSuspended(scheduleSelectedDate)){
-    selected.classList.add("selected");
-  } else if (cont && cont.continuesFrom){
-    const prev = container.querySelector(`.cal-cell[data-date="${cont.continuesFrom}"]`);
-    if (prev) prev.classList.add("selected", "selected-pair-start");
-    selected.classList.add("selected", "selected-pair-end");
-  } else if (hasNext){
-    const [y, m, d] = scheduleSelectedDate.split("-").map(Number);
-    const nextDt = new Date(y, m - 1, d + 1);
-    const nextStr = `${nextDt.getFullYear()}-${String(nextDt.getMonth() + 1).padStart(2, "0")}-${String(nextDt.getDate()).padStart(2, "0")}`;
-    const nextCell = container.querySelector(`.cal-cell[data-date="${nextStr}"]`);
-    selected.classList.add("selected", "selected-pair-start");
-    if (nextCell) nextCell.classList.add("selected", "selected-pair-end");
+  const pairingDates = getFlightPairingDates(scheduleSelectedDate);
+  if (pairingDates.length > 1){
+    pairingDates.forEach((dStr, idx) => {
+      const cell = container.querySelector(`.cal-cell[data-date="${dStr}"]`);
+      if (!cell) return;
+      cell.classList.add("selected");
+      if (idx === 0) cell.classList.add("selected-pair-start");
+      else if (idx === pairingDates.length - 1) cell.classList.add("selected-pair-end");
+      else cell.classList.add("selected-pair-middle");
+    });
   } else {
     selected.classList.add("selected");
   }
+  selected.classList.add("selected-active");
 }
 
 function selectScheduleDate(dateStr){
@@ -6688,6 +6808,8 @@ function renderBoardOverview(container){
 function renderTradeBoard(){
   // render period pills
   renderBidPeriodPills();
+  const countPill = document.getElementById("bid-mybids-count");
+  if (countPill) countPill.textContent = MY_BIDS.length;
   // render content
   renderBidContent();
 }
@@ -6823,16 +6945,18 @@ function renderOTCard(t){
     : "";
 
   // CTA button
+  const postedByMe = !!t.postedByMe;
   const tradeAccepted = t.tradeStatus === "accepted";
   const biddingClosed = isOpenTimeClosed(t);
-  const rosterConflict = hasRosterConflict(t);
-  const unavailable = alreadyBid || tradeAccepted || biddingClosed || rosterConflict;
-  const btnLabel = biddingClosed ? "Bidding Closed"
+  const rosterConflict = !postedByMe && hasRosterConflict(t);
+  const unavailable = postedByMe || alreadyBid || tradeAccepted || biddingClosed || rosterConflict;
+  const btnLabel = postedByMe ? "✓ Posted for Bidding"
+    : biddingClosed ? "Bidding Closed"
     : rosterConflict ? "Roster Conflict"
     : tradeAccepted ? "✓ Trade Accepted"
     : alreadyBid ? (myBidEntry?.status === "approved" ? "✓ Approved" : "✓ Bid Placed")
     : "Bid for this Pairing";
-  const btnClass = alreadyBid || tradeAccepted ? "btn-bid bid-placed"
+  const btnClass = postedByMe || alreadyBid || tradeAccepted ? "btn-bid bid-placed"
     : unavailable ? "btn-bid bid-closed" : "btn-bid";
   const btnDisabled = unavailable ? "disabled" : "";
   const btnOnclick = unavailable ? "" : `onclick="placeBid('${t.id}')"`;
@@ -6845,12 +6969,13 @@ function renderOTCard(t){
           <div class="ot-pairing">${t.pairing}</div>
         </div>
         <div class="ot-badges">
+          ${postedByMe ? `<span class="ot-badge posted-by-me">Posted by You</span>` : ""}
           <span class="ot-badge rank-${t.rank}">${rankLabel}</span>
           <span class="ot-badge ${t.type}">${t.type === "intl" ? "International" : "Domestic"}</span>
           <span class="ot-badge aircraft">${t.aircraft}</span>
         </div>
       </div>
-      ${t.tradeNote ? `<div class="ot-layover"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> ${t.tradeNote}</div>` : ""}
+      ${t.tradeNote ? `<div class="ot-layover ${postedByMe ? "ot-trade-posted" : ""}"><i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i> ${t.tradeNote}</div>` : ""}
       <div class="ot-route-row">${routeHTML}</div>
       <div class="ot-times">
         <div class="ot-time-dep">
@@ -6933,9 +7058,9 @@ function renderMyBids(container){
     const dateStr = startD.toLocaleDateString("en-US",{day:"2-digit",month:"short",year:"numeric"});
     const submittedD = new Date(b.submittedOn + "T00:00:00");
     const submittedStr = submittedD.toLocaleDateString("en-US",{day:"2-digit",month:"short",year:"numeric"});
-    const statusLabel = {pending:"⏳ Pending Review", approved:"✓ Approved", declined:"✗ Declined"}[b.status] || b.status;
-    const cancelBtn = b.status === "pending"
-      ? `<button class="btn-cancel-bid" onclick="cancelBid('${b.id}')">Withdraw Bid</button>`
+    const statusLabel = {pending:"⏳ Pending Review", approved:"✓ Approved", declined:"✗ Declined", posted:"⇄ Posted for Bidding"}[b.status] || b.status;
+    const cancelBtn = (b.status === "pending" || b.status === "posted")
+      ? `<button class="btn-cancel-bid" onclick="cancelBid('${b.id}')">${b.status === "posted" ? "Withdraw Trade Post" : "Withdraw Bid"}</button>`
       : "";
     return `
       <div class="mb-card" id="mb-card-${b.id}">
@@ -6950,6 +7075,7 @@ function renderMyBids(container){
           <span><i class="fa-regular fa-calendar"></i>${dateStr}</span>
           <span><i class="fa-solid fa-plane"></i>${b.aircraft}</span>
           <span><i class="fa-regular fa-clock"></i>${b.credit} credit</span>
+          ${b.layover ? `<span><i class="fa-solid fa-bed"></i>${b.layover}</span>` : ""}
         </div>
         <div class="mb-submitted">Submitted on ${submittedStr}</div>
         ${cancelBtn}
