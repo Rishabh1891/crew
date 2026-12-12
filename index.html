@@ -2479,10 +2479,10 @@ body{ background:var(--bg-outer); }
         <div class="crew-agenda" id="dashboard-upcoming"></div>
         <div class="section-label">Crew updates</div>
         <div class="info-card" onclick="switchView('documents')" style="cursor:pointer;">
-          <span class="count-pill" id="doc-warn-count">1</span>
+          <span class="count-pill" id="doc-warn-count">4</span>
           <div class="ic-body">
             <div class="ic-title">Documents</div>
-            <div class="ic-sub">You have expiring documents</div>
+            <div class="ic-sub">You have expired documents</div>
           </div>
           <i class="fa-solid fa-chevron-right chev"></i>
         </div>
@@ -4349,9 +4349,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "Captain wait till Monday.",
-    time: "02:36 PM",
-    date: "11 Dec 2026"
+    preview: "Can be a good news for her?😊",
+    time: "09:14 AM",
+    date: "13 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -4602,7 +4602,10 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "As it is a referral. It is mendatory and may require your digital signature.", "time": "02:23 PM"},
     {"direction": "incoming", "text": "There will be a link forwarded from Air India offical for her to fill the form and your e-Sign.", "time": "02:24 PM"},
     {"direction": "outgoing", "text": "Okay swati please do that.", "time": "02:36 PM"},
-    {"direction": "incoming", "text": "Captain wait till Monday.", "time": "02:36 PM"}
+    {"direction": "incoming", "text": "Captain wait till Monday.", "time": "02:36 PM"},
+    {"direction": "incoming", "text": "Hey captain, Neha singh, who is the TL of global Talent Acquisition and is the one who is leading this strategy.", "time": "09:11 AM", "date": "13 Dec 2026"},
+    {"direction": "incoming", "text": "I had forwarded Akansha's CV to her and she wants her to fill the pre-interview form without any prior round of interaction.", "time": "09:12 AM"},
+    {"direction": "incoming", "text": "Can be a good news for her?😊", "time": "09:14 AM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -4666,7 +4669,10 @@ let activeChatIndex = 0;
 
 /* ---- Mock documents -------------------------------------------------------*/
 const DOCUMENTS = [
-  { name:"Medical Certificate (Class 1)",           expiry:"18 Sep 2026", warn:true }
+  { name:"Medical Certificate (Class 1)", expiry:"18 Sep 2026", warn:true, expired:true },
+  { name:"AEP (Airport Entry Pass)",      expiry:"12 Nov 2026", warn:true, expired:true },
+  { name:"International Competency",      expiry:"25 Nov 2026", warn:true, expired:true },
+  { name:"Recurrent Simulator Training",  expiry:"30 Nov 2026", warn:true, expired:true }
 ];
 
 /* ==========================================================================
@@ -5123,6 +5129,12 @@ function renderDashboard(){
   const scheduleBadge = document.getElementById("badge-schedule");
   scheduleBadge.textContent = upcomingDutyDays > 2 ? "2+" : upcomingDutyDays;
   scheduleBadge.style.display = upcomingDutyDays ? "flex" : "none";
+  const docWarnBadge = document.getElementById("doc-warn-count");
+  if (docWarnBadge){
+    const warnDocsCount = DOCUMENTS.filter(d => d.warn).length;
+    docWarnBadge.textContent = warnDocsCount;
+    docWarnBadge.style.display = warnDocsCount ? "flex" : "none";
+  }
 
   // incoming swap preview on dashboard
   const preview = document.getElementById("dash-swap-preview");
@@ -7315,7 +7327,7 @@ function renderDocuments(){
       </div>
       <div>
         <div class="doc-name">${doc.name}</div>
-        <div class="doc-exp ${doc.warn ? 'warn' : 'ok'}">${doc.warn ? "Expires" : "Valid until"} ${doc.expiry}</div>
+        <div class="doc-exp ${doc.warn ? 'warn' : 'ok'}">${doc.expired ? "Expired" : (doc.warn ? "Expires" : "Valid until")} ${doc.expiry}</div>
       </div>
     </div>
   `).join("");
