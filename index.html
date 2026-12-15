@@ -4349,9 +4349,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "Hey swati, akanksha have submitted the form with my eSign.",
-    time: "10:21 PM",
-    date: "14 Dec 2026"
+    preview: "Okay Swati i will talk to her.",
+    time: "09:11 PM",
+    date: "15 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -4607,7 +4607,16 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "I had forwarded Akansha's CV to her and she wants her to fill the pre-interview form without any prior round of interaction.", "time": "09:12 AM"},
     {"direction": "incoming", "text": "Can be a good news for her?😊", "time": "09:14 AM"},
     {"direction": "outgoing", "text": "Great News Swati👍🏻", "time": "09:12 PM"},
-    {"direction": "outgoing", "text": "Hey swati, akanksha have submitted the form with my eSign.", "time": "10:21 PM", "date": "14 Dec 2026"}
+    {"direction": "outgoing", "text": "Hey swati, akanksha have submitted the form with my eSign.", "time": "10:21 PM", "date": "14 Dec 2026"},
+    {"direction": "incoming", "text": "Hey captain sorry i forgot telll you something.", "time": "09:04 PM", "date": "15 Dec 2026"},
+    {"direction": "incoming", "text": "Our Global TA manager have said something about the referal profile please read.", "time": "09:04 PM"},
+    {"direction": "incoming", "kind": "image", "name": "Sunanda Seth Chat 1", "url": "sunanda-chat-1.jpg", "time": "09:04 PM"},
+    {"direction": "incoming", "kind": "image", "name": "Sunanda Seth Chat 2", "url": "sunanda-chat-2.jpg", "time": "09:04 PM"},
+    {"direction": "outgoing", "text": "Swati tell her to add her in this multi-city role and once she completes 6-months of contract. Migrate her for this profile.", "time": "09:06 PM"},
+    {"direction": "incoming", "text": "Captain as she said, there are no scope of a permanent role if she enrolled into this.", "time": "09:09 PM"},
+    {"direction": "incoming", "text": "HYDRA is our special HR program which will be fully equipped by professional HRs of India.", "time": "09:09 PM"},
+    {"direction": "incoming", "text": "If she is considering her for this, then there is something that has impressed Sunanda ma'am.", "time": "09:09 PM"},
+    {"direction": "outgoing", "text": "Okay Swati i will talk to her.", "time": "09:11 PM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -7231,7 +7240,7 @@ function renderChatInbox(){
       dateHeaderHtml = `<div class="chat-date-divider"><span>${escapeChatText(message.date)}</span></div>`;
     }
     let content = "";
-    if (message.kind === "image") content = `<img class="message-media" src="${message.url}" alt="${escapeChatText(message.name || '')}">${message.text ? `<div class="message-caption">${escapeChatText(message.text)}</div>` : ""}`;
+    if (message.kind === "image") content = `<img class="message-media" src="${message.url}" alt="${escapeChatText(message.name || 'Chat image')}" style="cursor:pointer;" onclick="openChatImageFull('${escapeQuotes(message.url)}', '${escapeQuotes(message.name || 'Chat image')}')">${message.text ? `<div class="message-caption">${escapeChatText(message.text)}</div>` : ""}`;
     else if (message.kind === "video") content = `<video class="message-media" src="${message.url}" controls></video>`;
     else if (message.kind === "audio") content = `<audio src="${message.url}" controls></audio>`;
     else if (message.kind === "file" || message.file) {
@@ -7265,6 +7274,15 @@ function renderChatInbox(){
     </div>`;
   }).join("");
   requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+}
+function openChatImageFull(src, alt){
+  if (!src) return;
+  const viewer = document.getElementById("chat-photo-viewer");
+  const photo = document.getElementById("chat-photo-full");
+  if (!viewer || !photo) return;
+  photo.src = src;
+  photo.alt = alt || "Chat image";
+  viewer.classList.remove("hidden");
 }
 function openChatProfilePhoto(){
   const chat = CHATS[activeChatIndex];
