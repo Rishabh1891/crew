@@ -3625,49 +3625,49 @@ const ROSTER = {
   "2026-12-16": [
     {
       type: "simulator",
-      title: "Simulator Recurrent Training · LVP / CAT IIIB",
+      title: "Simulator Recurrent",
       location: "Air India Training Academy",
       calendarCode: "SIM",
       start: "13:20",
-      end: "20:05",
+      end: "18:50",
       iconUrl: "https://i.postimg.cc/BL9Jv0gm/Gemini-Generated-Image-69uism69uism69ui-removebg-preview.png",
-      note: "Simulator Recurrent Training at Air India Training Academy for LVP / CAT IIIB · 13:20 – 20:05 (01:20 PM – 08:05 PM IST)"
+      note: "LVP / CAT IIIB · 01:20 PM – 06:50 PM"
     }
   ],
   "2026-12-17": [
     {
       type: "simulator",
-      title: "Simulator Recurrent Training · LVP / CAT IIIB",
+      title: "Simulator Recurrent",
       location: "Air India Training Academy",
       calendarCode: "SIM",
       start: "13:20",
-      end: "20:05",
+      end: "18:50",
       iconUrl: "https://i.postimg.cc/BL9Jv0gm/Gemini-Generated-Image-69uism69uism69ui-removebg-preview.png",
-      note: "Simulator Recurrent Training at Air India Training Academy for LVP / CAT IIIB · 13:20 – 20:05 (01:20 PM – 08:05 PM IST)"
+      note: "LVP / CAT IIIB · 01:20 PM – 06:50 PM"
     }
   ],
   "2026-12-18": [
     {
       type: "simulator",
-      title: "Simulator Recurrent Training · LVP / CAT IIIB",
+      title: "Simulator Recurrent",
       location: "Air India Training Academy",
       calendarCode: "SIM",
       start: "13:20",
-      end: "20:05",
+      end: "18:50",
       iconUrl: "https://i.postimg.cc/BL9Jv0gm/Gemini-Generated-Image-69uism69uism69ui-removebg-preview.png",
-      note: "Simulator Recurrent Training at Air India Training Academy for LVP / CAT IIIB · 13:20 – 20:05 (01:20 PM – 08:05 PM IST)"
+      note: "LVP / CAT IIIB · 01:20 PM – 06:50 PM"
     }
   ],
   "2026-12-19": [
     {
       type: "simulator",
-      title: "Simulator Recurrent Training · LVP / CAT IIIB",
+      title: "Simulator Recurrent",
       location: "Air India Training Academy",
       calendarCode: "SIM",
       start: "13:20",
-      end: "20:05",
+      end: "18:50",
       iconUrl: "https://i.postimg.cc/BL9Jv0gm/Gemini-Generated-Image-69uism69uism69ui-removebg-preview.png",
-      note: "Simulator Recurrent Training at Air India Training Academy for LVP / CAT IIIB · 13:20 – 20:05 (01:20 PM – 08:05 PM IST)"
+      note: "LVP / CAT IIIB · 01:20 PM – 06:50 PM"
     }
   ],
   "2026-12-20": [{ type: "off", note: "Rest" }],
@@ -5130,7 +5130,7 @@ function renderDashboard(){
           <div class="up-field"><div class="up-field-label">Start</div><div class="up-field-value">${item.start || "00:00"}</div></div>
           <div class="up-field"><div class="up-field-label">${item.type === "reserve" ? (item.queue ? "Queue" : (item.info ? "Status" : "End")) : "End"}</div><div class="up-field-value">${item.type === "reserve" ? (item.info || (item.queue ? `Queue ${item.queue}` : item.end || "00:00")) : (item.end || "00:00")}</div></div>
         </div>
-        ${item.note ? `<div style="margin-top:10px; font-size:12px; font-weight:600; color:var(--ink-muted); display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-circle-info" style="color:var(--cae-blue);"></i> ${item.note}</div>` : ""}`
+        ${item.note ? `<div style="margin-top:8px; font-size:11.5px; font-weight:500; line-height:1.35; color:var(--ink-soft); display:flex; align-items:center; gap:6px;"><i class="fa-solid fa-circle-info" style="color:var(--cae-blue); flex-shrink:0;"></i><span>${item.note}</span></div>` : ""}`
       }`;
   }
 
