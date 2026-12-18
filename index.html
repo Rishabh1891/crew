@@ -3673,42 +3673,14 @@ const ROSTER = {
   "2026-12-20": [{ type: "off", note: "Rest" }],
   "2026-12-21": [
     {
-      type: "flight",
-      flightNo: "AI 423",
-      aircraft: "Airbus A320neo (A20N)",
-      dep: "DEL",
-      arr: "AMD",
-      depTime: "01:15",
-      arrTime: "03:00",
-      airtime: "1h 45m",
-      note: "Outbound (DEL → AMD) · 01:15 IST → 03:00 IST · Block 1 hr 45 min · Flight ~1 hr 10 min – 1 hr 15 min",
-      crew: {
-        captains: ["Arjun Mehta"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
-          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
-        ]
-      }
-    },
-    {
-      type: "flight",
-      flightNo: "AI 424",
-      aircraft: "Airbus A320neo (A20N)",
-      dep: "AMD",
-      arr: "DEL",
-      depTime: "06:15",
-      arrTime: "07:50",
-      airtime: "1h 35m",
-      note: "Return (AMD → DEL) · 06:15 IST → 07:50 IST · Block 1 hr 35 min · Flight ~1 hr 08 min – 1 hr 15 min",
-      crew: {
-        captains: ["Arjun Mehta"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
-          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
-        ]
-      }
+      type: "simulator",
+      title: "Simulator Recurrent",
+      location: "Air India Training Academy",
+      calendarCode: "SIM",
+      start: "13:20",
+      end: "18:50",
+      iconUrl: "https://i.postimg.cc/BL9Jv0gm/Gemini-Generated-Image-69uism69uism69ui-removebg-preview.png",
+      note: "LVP / CAT IIIB · 01:20 PM – 06:50 PM"
     }
   ],
   "2026-12-22": [
@@ -3796,21 +3768,39 @@ const ROSTER = {
   ],
   "2026-12-25": [{ type: "leave", leaveCode: "CL", note: "Casual Leave" }],
   "2026-12-26": [{ type: "leave", leaveCode: "CL", note: "Casual Leave" }],
-  "2026-12-27": [{ type: "leave", leaveCode: "CL", note: "Casual Leave" }],
-  "2026-12-28": [
+  "2026-12-27": [
     {
       type: "flight",
-      flightNo: "AI 308",
+      flightNo: "AI 929",
       aircraft: "Boeing 787-8 (B788)",
       dep: "DEL",
-      arr: "MEL",
-      depTime: "02:35",
-      arrTime: "20:20",
-      airtime: "12h 15m",
-      note: "Outbound (DEL → MEL) · 02:35 IST (DEL T3) → 20:20 AEDT (MEL T2) · Block 12 hr 15 min · Flight ~11 hr 40 min – 12 hr 00 min",
+      arr: "DXB",
+      depTime: "07:30",
+      arrTime: "10:15",
+      airtime: "4h 15m",
+      note: "Outbound (DEL → DXB) · Take-off 07:30 AM IST · Landing 10:15 AM GST · Air / Block Time: 4h 15m",
       crew: {
-        captains: ["Raj Chandok", "Gautam Hathiramani"],
-        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
+        captains: ["Sajjan Mooja"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "flight",
+      flightNo: "AI 930",
+      aircraft: "Boeing 787-8 (B788)",
+      dep: "DXB",
+      arr: "DEL",
+      depTime: "11:45",
+      arrTime: "16:55",
+      airtime: "3h 40m",
+      note: "Return (DXB → DEL) · Take-off 11:45 AM GST · Landing 04:55 PM IST · Air / Block Time: 3h 40m",
+      crew: {
+        captains: ["Sajjan Mooja"],
+        firstOfficers: ["Rishabh Tripathi"],
         cabin: [
           "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
           "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
@@ -3818,41 +3808,70 @@ const ROSTER = {
       }
     }
   ],
+  "2026-12-28": [{ type: "off", note: "Rest" }],
   "2026-12-29": [
     {
-      type: "layover",
-      location: "Melbourne Central Business District (CBD)",
-      duration: "27h 40m",
-      note: "Layover in Melbourne Central Business District (CBD) · Layover Time: 27h 40m (28 Dec Release 20:50 AEDT → 30 Dec Report 00:30 AEDT)"
+      type: "flight",
+      flightNo: "AI 2380",
+      deadhead: true,
+      aircraft: "Airbus A321 (A321)",
+      dep: "DEL",
+      arr: "SIN",
+      depTime: "22:35",
+      arrTime: "07:00+1",
+      airtime: "5h 55m",
+      note: "Deadhead (DEL → SIN) · 22:35 IST (DEL T3) → 07:00 SGT (+1 day, Wed 30 Dec, SIN T2) · 5h 55m",
+      crew: {
+        captains: ["Arjun Mehta"],
+        firstOfficers: ["Vikramaditya Singh"],
+        cabin: [
+          "Imran Khan", "Pooja Hegde", "Lalrinpuii Sailo", "Siddharth Kulkarni", "Ningthoujam Rahul",
+          "Shivani Singh", "Kritika Reddy", "Ankit Sahu", "Mayank Bundela", "Lunkim Haokip"
+        ]
+      }
     }
   ],
   "2026-12-30": [
     {
       type: "flight",
-      flightNo: "AI 309",
-      aircraft: "Boeing 787-8 (B788)",
-      dep: "MEL",
-      arr: "DEL",
-      depTime: "01:30",
-      arrTime: "08:50",
-      airtime: "12h 50m",
-      note: "Return (MEL → DEL) · 01:30 AEDT (MEL T2) → 08:50 IST (DEL T3) · Block 12 hr 50 min · Flight ~12 hr 05 min – 12 hr 20 min",
-      crew: {
-        captains: ["Raj Chandok", "Gautam Hathiramani"],
-        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
-        cabin: [
-          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
-          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
-        ]
-      }
+      flightNo: "AI 2380",
+      deadhead: true,
+      aircraft: "Airbus A321 (A321)",
+      dep: "DEL",
+      arr: "SIN",
+      arrTime: "07:00",
+      airtime: "5h 55m",
+      continuation: true,
+      continuesFrom: "2026-12-29",
+      showExitIcon: true,
+      note: "Deadhead arrival at Singapore Changi International Airport (SIN Terminal 2) · 07:00 SGT · Continued from 29 Dec"
+    },
+    {
+      type: "layover",
+      location: "Singapore (SIN)",
+      duration: "29h 10m",
+      note: "Layover in Singapore · 30 Dec 07:00 SGT → 31 Dec Report 12:10 SGT"
     }
   ],
   "2026-12-31": [
     {
-      type: "reserve",
-      location: "DEL",
-      queue: 78,
-      note: "ASBY · Starting Queue 78 · DEL"
+      type: "flight",
+      flightNo: "AI 2116",
+      aircraft: "Airbus A321 (A321)",
+      dep: "SIN",
+      arr: "DEL",
+      depTime: "13:10",
+      arrTime: "16:45",
+      airtime: "6h 05m",
+      note: "Return (SIN → DEL) · 13:10 SGT (SIN T2) → 16:45 IST (DEL T3) · 6h 05m",
+      crew: {
+        captains: ["Sajjan Mooja"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Imran Khan", "Pooja Hegde", "Lalrinpuii Sailo", "Siddharth Kulkarni", "Ningthoujam Rahul",
+          "Shivani Singh", "Kritika Reddy", "Ankit Sahu", "Mayank Bundela", "Lunkim Haokip"
+        ]
+      }
     }
   ]
 };
@@ -4349,9 +4368,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "Okay get well soon.",
-    time: "06:03 PM",
-    date: "16 Dec 2026"
+    preview: "yes i was, sorry i was too occupied.",
+    time: "06:32 PM",
+    date: "18 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -4622,7 +4641,9 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "It is one of the most desired role i am also looking to apply. 😊", "time": "10:22 PM"},
     {"direction": "outgoing", "text": "Hey swati i am inside the academy for recurrent. Want to discuss something let's catch up for a quick meeting in Block-A cafeteria.", "time": "05:01 PM", "date": "16 Dec 2026"},
     {"direction": "incoming", "text": "Hey captain. Sorry i am on sick leave for two days.", "time": "05:55 PM"},
-    {"direction": "outgoing", "text": "Okay get well soon.", "time": "06:03 PM"}
+    {"direction": "outgoing", "text": "Okay get well soon.", "time": "06:03 PM"},
+    {"direction": "outgoing", "text": "Hey Swati, are you in the academy?", "time": "02:08 PM", "date": "18 Dec 2026"},
+    {"direction": "incoming", "text": "yes i was, sorry i was too occupied.", "time": "06:32 PM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -5895,7 +5916,7 @@ function renderFlightPairingSheet(dateStr){
           <img class="sched-plane-ico flight-img-icon" src="${SCHEDULE_IMAGE_ICONS.flight}" alt="Flight">
         </div>
         <div class="sched-pairing-col-main">
-          <div class="sched-pairing-title">${escapeChatText(flight.flightNo)}</div>
+          <div class="sched-pairing-title">${escapeChatText(flight.flightNo)}${flight.deadhead ? ` <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px;background:#E0E7FF;color:#3730A3;margin-left:4px;vertical-align:middle;">DEADHEAD</span>` : ""}</div>
           <div class="sched-pairing-flight-track">
             <div class="sched-track-cell">
               <span class="sched-pairing-sublabel">Departs from</span>
@@ -7279,7 +7300,16 @@ function renderChatInbox(){
       <div class="message-time">${escapeChatText(message.time)}</div>
     </div>`;
   }).join("");
-  requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+  const scrollToBottom = () => { box.scrollTop = box.scrollHeight; };
+  scrollToBottom();
+  requestAnimationFrame(scrollToBottom);
+  setTimeout(scrollToBottom, 60);
+  box.querySelectorAll("img").forEach(img => {
+    if (!img.complete){
+      img.addEventListener("load", scrollToBottom, { once: true });
+      img.addEventListener("error", scrollToBottom, { once: true });
+    }
+  });
 }
 function openChatImageFull(src, alt){
   if (!src) return;
