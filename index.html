@@ -1342,6 +1342,15 @@ input{ font-family:inherit; }
 }
 
 .doc-row{ display:flex; align-items:center; gap:12px; background:var(--card); border-radius:var(--radius-md); padding:14px 15px; margin-bottom:9px; }
+.doc-card{ background:var(--card); border-radius:var(--radius-md); margin-bottom:9px; overflow:hidden; border:1px solid var(--line, transparent); }
+.doc-card .doc-row{ margin-bottom:0; background:transparent; cursor:pointer; width:100%; border:none; text-align:left; }
+.doc-chevron{ margin-left:auto; color:var(--ink-muted); font-size:12px; transition:transform .2s ease; flex-shrink:0; }
+.doc-card.open .doc-chevron{ transform:rotate(180deg); }
+.doc-details{ display:none; padding:0 15px 14px 15px; border-top:1px solid var(--line, rgba(0,0,0,0.06)); }
+.doc-card.open .doc-details{ display:block; }
+.doc-detail-item{ display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:12.5px; line-height:1.45; color:var(--ink); }
+.doc-detail-item i{ color:#0284C7; font-size:13px; margin-top:2px; width:15px; text-align:center; flex-shrink:0; }
+.doc-detail-label{ font-weight:700; color:var(--ink-soft); font-size:11px; text-transform:uppercase; letter-spacing:0.3px; display:block; margin-bottom:1px; }
 .doc-name{ font-weight:700; font-size:13.5px; color:var(--ink); }
 .doc-exp{ font-size:12px; margin-top:2px; }
 .doc-exp.warn{ color:#B23348; font-weight:600; }
@@ -2479,10 +2488,10 @@ body{ background:var(--bg-outer); }
         <div class="crew-agenda" id="dashboard-upcoming"></div>
         <div class="section-label">Crew updates</div>
         <div class="info-card" onclick="switchView('documents')" style="cursor:pointer;">
-          <span class="count-pill" id="doc-warn-count">4</span>
+          <span class="count-pill" id="doc-warn-count">1</span>
           <div class="ic-body">
             <div class="ic-title">Documents</div>
-            <div class="ic-sub">You have expired documents</div>
+            <div class="ic-sub">Medical Class 1 scheduled on 28 Jan 2027</div>
           </div>
           <i class="fa-solid fa-chevron-right chev"></i>
         </div>
@@ -3874,6 +3883,16 @@ const ROSTER = {
         ]
       }
     }
+  ],
+  "2027-01-28": [
+    {
+      type: "medical",
+      title: "Class 1 Medical Examination",
+      location: "Indraprastha Apollo Hospital Sarita Vihar, Mathura Road, New Delhi – 110076",
+      start: "12:30",
+      end: "16:10",
+      note: "Documents: Airline ID card & CPL."
+    }
   ]
 };
 
@@ -4369,9 +4388,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "yes i was, sorry i was too occupied.",
-    time: "06:32 PM",
-    date: "18 Dec 2026"
+    preview: "Okay but be sure to send the documents. Please don't be delay. Thank you.",
+    time: "04:38 PM",
+    date: "21 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -4644,7 +4663,11 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "Hey captain. Sorry i am on sick leave for two days.", "time": "05:55 PM"},
     {"direction": "outgoing", "text": "Okay get well soon.", "time": "06:03 PM"},
     {"direction": "outgoing", "text": "Hey Swati, are you in the academy?", "time": "02:08 PM", "date": "18 Dec 2026"},
-    {"direction": "incoming", "text": "yes i was, sorry i was too occupied.", "time": "06:32 PM"}
+    {"direction": "incoming", "text": "yes i was, sorry i was too occupied.", "time": "06:32 PM"},
+    {"direction": "outgoing", "text": "Hey swati, simulation section has been done. Rest i am left with paperwork.", "time": "04:35 PM", "date": "21 Dec 2026"},
+    {"direction": "outgoing", "text": "I am not feeling well due to continuous travel for past 48 hours. I am going home and will submit the docs via email.", "time": "04:35 PM"},
+    {"direction": "incoming", "text": "Hey captain", "time": "04:38 PM"},
+    {"direction": "incoming", "text": "Okay but be sure to send the documents. Please don't be delay. Thank you.", "time": "04:38 PM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -4708,10 +4731,18 @@ let activeChatIndex = 0;
 
 /* ---- Mock documents -------------------------------------------------------*/
 const DOCUMENTS = [
-  { name:"Medical Certificate (Class 1)", expiry:"18 Sep 2026", warn:true, expired:true },
-  { name:"AEP (Airport Entry Pass)",      expiry:"12 Nov 2026", warn:true, expired:true },
-  { name:"International Competency",      expiry:"25 Nov 2026", warn:true, expired:true },
-  { name:"Recurrent Simulator Training",  expiry:"30 Nov 2026", warn:true, expired:true }
+  {
+    name:"Medical Certificate (Class 1)",
+    expiry:"28 Jan 2027",
+    statusText:"Scheduled on 28 Jan 2027",
+    icon:"fa-stethoscope",
+    warn:true,
+    details:{
+      place:"Indraprastha Apollo Hospital Sarita Vihar, Mathura Road, New Delhi – 110076",
+      timing:"12:30 - 16:10",
+      documents:"Airline ID card & CPL."
+    }
+  }
 ];
 
 /* ==========================================================================
@@ -7376,18 +7407,45 @@ function sendChatAttachments(event){
 /* ==========================================================================
    DOCUMENTS
    ========================================================================== */
+function toggleDocumentDetail(index){
+  const card = document.getElementById(`doc-card-${index}`);
+  if (card) card.classList.toggle("open");
+}
 function renderDocuments(){
-  document.getElementById("doc-list").innerHTML = DOCUMENTS.map(doc => `
-    <div class="doc-row">
-      <div class="ic-icon" style="background:${doc.warn ? '#FBDFE1' : '#DBF0EC'}; color:${doc.warn ? '#B23348' : '#1E8E75'};">
-        <i class="fa-solid ${doc.warn ? 'fa-triangle-exclamation' : 'fa-circle-check'}"></i>
-      </div>
-      <div>
+  document.getElementById("doc-list").innerHTML = DOCUMENTS.map((doc, index) => {
+    const iconHtml = `<div class="ic-icon" style="background:${doc.icon ? '#E0F2FE' : (doc.warn ? '#FBDFE1' : '#DBF0EC')}; color:${doc.icon ? '#0284C7' : (doc.warn ? '#B23348' : '#1E8E75')};">
+        <i class="fa-solid ${doc.icon || (doc.warn ? 'fa-triangle-exclamation' : 'fa-circle-check')}"></i>
+      </div>`;
+    const copyHtml = `<div style="min-width:0; flex:1;">
         <div class="doc-name">${doc.name}</div>
-        <div class="doc-exp ${doc.warn ? 'warn' : 'ok'}">${doc.expired ? "Expired" : (doc.warn ? "Expires" : "Valid until")} ${doc.expiry}</div>
-      </div>
-    </div>
-  `).join("");
+        <div class="doc-exp ${doc.icon ? 'ok' : (doc.warn ? 'warn' : 'ok')}">${doc.statusText || `${doc.expired ? "Expired" : (doc.warn ? "Expires" : "Valid until")} ${doc.expiry}`}</div>
+      </div>`;
+    if (doc.details){
+      return `
+        <div class="doc-card" id="doc-card-${index}">
+          <button type="button" class="doc-row" onclick="toggleDocumentDetail(${index})" aria-expanded="false">
+            ${iconHtml}
+            ${copyHtml}
+            <i class="fa-solid fa-chevron-down doc-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="doc-details">
+            <div class="doc-detail-item">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <div><span class="doc-detail-label">Place of Examination</span>${escapeChatText(doc.details.place)}</div>
+            </div>
+            <div class="doc-detail-item">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <div><span class="doc-detail-label">Timing</span>${escapeChatText(doc.details.timing)}</div>
+            </div>
+            <div class="doc-detail-item">
+              <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+              <div><span class="doc-detail-label">Documents</span>${escapeChatText(doc.details.documents)}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+    return `<div class="doc-row">${iconHtml}${copyHtml}</div>`;
+  }).join("");
 }
 
 /* =====================================================================
