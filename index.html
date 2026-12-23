@@ -3740,42 +3740,13 @@ const ROSTER = {
   ],
   "2026-12-24": [
     {
-      type: "flight",
-      flightNo: "AI 139",
-      aircraft: "Boeing 787-8 (B788)",
-      dep: "DEL",
-      arr: "TLV",
-      depTime: "05:00",
-      arrTime: "08:30",
-      airtime: "7h 00m",
-      note: "Outbound (DEL → TLV) · 05:00 IST (DEL T3) → 08:30 IST (TLV T3) · Block 7 hr 00 min · Flight ~6 hr 30 min – 6 hr 55 min",
-      crew: {
-        captains: ["Manu Kulkarni"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Kavita Kullupati", "Meera Pillai", "Shreya Nair", "Deboleena Mukherjee", "Anirban Bhattacharya",
-          "Subhashree Ghosh", "Debanjan Banerjee", "Arpita Chakraborty", "Kalyani Mukherji", "Meenakshi Sati"
-        ]
-      }
-    },
-    {
-      type: "flight",
-      flightNo: "AI 140",
-      aircraft: "Boeing 787-8 (B788)",
-      dep: "TLV",
-      arr: "DEL",
-      depTime: "10:30",
-      arrTime: "19:45",
-      airtime: "5h 45m",
-      note: "Return (TLV → DEL) · 10:30 IST (TLV T3) → 19:45 IST (DEL T3) · Block 5 hr 45 min · Flight ~5 hr 15 min – 5 hr 35 min",
-      crew: {
-        captains: ["Manu Kulkarni"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Kavita Kullupati", "Meera Pillai", "Shreya Nair", "Deboleena Mukherjee", "Anirban Bhattacharya",
-          "Subhashree Ghosh", "Debanjan Banerjee", "Arpita Chakraborty", "Kalyani Mukherji", "Meenakshi Sati"
-        ]
-      }
+      type: "reserve",
+      reserveLocation: "airport",
+      location: "DEL",
+      start: "13:00",
+      end: "19:00",
+      queue: 28,
+      note: "Airport Standby (ASBY) · Starting Queue 28 · 01:00 PM – 07:00 PM IST"
     }
   ],
   "2026-12-25": [{ type: "leave", leaveCode: "CL", note: "Casual Leave" }],
