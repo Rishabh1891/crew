@@ -2518,6 +2518,9 @@ body{ background:var(--bg-outer); }
           </div>
         </div>
         <div class="sched-top-actions">
+          <button type="button" class="sched-action-circle" title="Subscribe to Apple Calendar" aria-label="Subscribe to Apple Calendar" onclick="subscribeScheduleCalendar()">
+            <i class="fa-regular fa-calendar-plus"></i>
+          </button>
           <button type="button" class="sched-action-circle" title="Share / PDF Export" onclick="printActiveCalendar(true)">
             <i class="fa-solid fa-arrow-up-from-bracket"></i>
           </button>
@@ -3884,6 +3887,436 @@ const ROSTER = {
       }
     }
   ],
+  "2027-01-01": [{ type: "off", note: "Rest" }],
+  "2027-01-02": [
+    {
+      type: "flight",
+      flightNo: "AI 302",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "DEL",
+      arr: "SYD",
+      depTime: "01:30",
+      arrTime: "19:45",
+      airtime: "12h 45m",
+      note: "Outbound (DEL → SYD) · 01:30 IST (DEL T3) → 19:45 AEDT (SYD T1) · Sat 02 Jan 27 · 12h 45m",
+      crew: {
+        captains: ["Udit Thapar", "Vikramaditya Singh"],
+        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
+        cabin: [
+          "Ananya Sharma", "Priya Nair", "Riya Kapoor", "Kavya Menon", "Meera Iyer",
+          "Neha Verma", "Aditi Kulkarni", "Rohan Malhotra", "Kabir Joshi", "Aryan Patel"
+        ]
+      }
+    },
+    {
+      type: "layover",
+      location: "Rydges Sydney Central",
+      hotel: { name: "Rydges Sydney Central", checkIn: "20:00 AEDT" },
+      start: "20:00",
+      note: "Airport check-in & layover starts ~20:00 AEDT · Rydges Sydney Central"
+    }
+  ],
+  "2027-01-03": [
+    {
+      type: "layover",
+      location: "Rydges Sydney Central",
+      hotel: { name: "Rydges Sydney Central", checkIn: "20:00 (02 Jan)", checkOut: "20:30 AEDT" },
+      duration: "25h 30m",
+      note: "Hotel check-out 20:30 AEDT · Layover: 25h 30m (02 Jan 20:00 → 03 Jan Report 21:30 AEDT)"
+    },
+    {
+      type: "flight",
+      flightNo: "AIC 301",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "SYD",
+      arr: "DEL",
+      depTime: "22:30",
+      arrTime: "06:10+1",
+      airtime: "13h 10m",
+      note: "Return (SYD → DEL) · 22:30 AEDT (SYD T1, Sun 03 Jan 27) → 06:10 IST (+1 day, Mon 04 Jan 27, DEL T3) · 13h 10m",
+      crew: {
+        captains: ["Udit Thapar", "Vikramaditya Singh"],
+        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
+        cabin: [
+          "Ananya Sharma", "Priya Nair", "Riya Kapoor", "Kavya Menon", "Meera Iyer",
+          "Neha Verma", "Aditi Kulkarni", "Rohan Malhotra", "Kabir Joshi", "Aryan Patel"
+        ]
+      }
+    }
+  ],
+  "2027-01-04": [
+    {
+      type: "flight",
+      flightNo: "AIC 301",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "SYD",
+      arr: "DEL",
+      arrTime: "06:10",
+      airtime: "13h 10m",
+      continuation: true,
+      continuesFrom: "2027-01-03",
+      showExitIcon: true,
+      note: "Arrival at Indira Gandhi International Airport (DEL Terminal 3) · 06:10 IST · Continued from 03 Jan"
+    },
+    {
+      type: "off",
+      start: "06:10",
+      note: "Post-flight mandatory FTL rest"
+    }
+  ],
+  "2027-01-05": [{ type: "off", note: "Rest" }],
+  "2027-01-06": [{ type: "off", note: "Rest" }],
+  "2027-01-07": [
+    {
+      type: "flight",
+      flightNo: "AI 423",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "DEL",
+      arr: "AMD",
+      depTime: "01:35",
+      arrTime: "03:20",
+      airtime: "1h 45m",
+      note: "Outbound (DEL T3 → AMD T2) · 01:35 IST → 03:20 IST · 1h 45m",
+      crew: {
+        captains: ["Chandrakala Mukharjee", "Vishu Paramnathaswamy"],
+        firstOfficers: ["Rishabh Tripathi", "Shukhari Mahobani"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "layover",
+      location: "Welcome Hotel by ITC, Ahmedabad",
+      hotel: { name: "Welcome Hotel by ITC, Ahmedabad", checkIn: "04:00 IST" },
+      start: "04:00",
+      note: "Layover check-in at Welcome Hotel by ITC, Ahmedabad · ~04:00 IST"
+    }
+  ],
+  "2027-01-08": [
+    {
+      type: "layover",
+      location: "Welcome Hotel by ITC, Ahmedabad",
+      hotel: { name: "Welcome Hotel by ITC, Ahmedabad" },
+      duration: "50h 25m",
+      note: "Layover at Welcome Hotel by ITC, Ahmedabad · Layover Time: 50h 25m (07 Jan Release 03:50 IST → 09 Jan Report 06:15 IST)"
+    }
+  ],
+  "2027-01-09": [
+    {
+      type: "layover",
+      location: "Welcome Hotel by ITC, Ahmedabad",
+      hotel: { name: "Welcome Hotel by ITC, Ahmedabad", checkOut: "05:15 IST" },
+      duration: "50h 25m",
+      note: "Hotel check-out at Welcome Hotel by ITC, Ahmedabad (05:15 IST) · Report 06:15 IST for AI 159"
+    },
+    {
+      type: "flight",
+      flightNo: "AI 159",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "AMD",
+      arr: "LGW",
+      depTime: "07:15",
+      arrTime: "12:00",
+      airtime: "10h 15m",
+      note: "Outbound (AMD T2 → LGW Terminal S) · 07:15 IST → 12:00 GMT · Sat 09 Jan 27 · 10h 15m",
+      crew: {
+        captains: ["Chandrakala Mukharjee", "Vishu Paramnathaswamy"],
+        firstOfficers: ["Rishabh Tripathi", "Shukhari Mahobani"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "layover",
+      location: "Hilton London Gatwick Airport (South Terminal)",
+      hotel: { name: "Hilton London Gatwick Airport (South Terminal)", checkIn: "12:30 GMT" },
+      start: "12:30",
+      note: "Layover check-in at Hilton London Gatwick Airport (South Terminal) · ~12:30 GMT"
+    }
+  ],
+  "2027-01-10": [
+    {
+      type: "layover",
+      location: "Hilton London Gatwick Airport (South Terminal)",
+      hotel: { name: "Hilton London Gatwick Airport (South Terminal)" },
+      duration: "48h 00m",
+      note: "Layover at Hilton London Gatwick Airport (South Terminal) · Layover Time: 48h 00m (09 Jan Release 12:30 GMT → 11 Jan Report 12:30 GMT)"
+    }
+  ],
+  "2027-01-11": [
+    {
+      type: "layover",
+      location: "Hilton London Gatwick Airport (South Terminal)",
+      hotel: { name: "Hilton London Gatwick Airport (South Terminal)", checkOut: "11:30 GMT" },
+      duration: "48h 00m",
+      note: "Hotel check-out at Hilton London Gatwick Airport (South Terminal) · 11:30 GMT"
+    },
+    {
+      type: "flight",
+      flightNo: "AI 160",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "LGW",
+      arr: "AMD",
+      depTime: "13:30",
+      arrTime: "03:35+1",
+      airtime: "8h 35m",
+      note: "Return (LGW Terminal S → AMD T2) · 13:30 GMT (Mon 11 Jan 27) → 03:35 IST (+1 day, Tue 12 Jan 27) · 8h 35m",
+      crew: {
+        captains: ["Chandrakala Mukharjee", "Vishu Paramnathaswamy"],
+        firstOfficers: ["Rishabh Tripathi", "Shukhari Mahobani"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "flight",
+      flightNo: "AI 9634",
+      deadhead: true,
+      aircraft: "Airbus A320 (A320)",
+      dep: "AMD",
+      arr: "DEL",
+      depTime: "06:05",
+      arrTime: "07:50",
+      airtime: "1h 45m",
+      note: "Deadhead (AMD T2 → DEL T1) · 06:05 IST → 07:50 IST · 1h 45m",
+      crew: {
+        captains: ["Sandeep Chatterjee"],
+        firstOfficers: ["Ritika Bansal"],
+        cabin: [
+          "Riya Malhotra", "Kabir Verma", "Tanvi Joshi", "Devansh Kapoor", "Sneha Menon",
+          "Harshvardhan Rao", "Nandini Bose", "Kunal Chawla", "Ishita Banerjee", "Aryan Saxena"
+        ]
+      }
+    }
+  ],
+  "2027-01-12": [
+    {
+      type: "flight",
+      flightNo: "AI 160",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "LGW",
+      arr: "DEL",
+      arrTime: "07:50",
+      airtime: "8h 35m",
+      continuation: true,
+      continuesFrom: "2027-01-11",
+      showExitIcon: true,
+      note: "Arrival at Indira Gandhi International Airport (DEL Terminal 3) · 07:50 IST · Continued from 11 Jan"
+    },
+    {
+      type: "off",
+      start: "07:50",
+      note: "Post-flight mandatory FTL rest"
+    }
+  ],
+  "2027-01-13": [{ type: "off", note: "Rest" }],
+  "2027-01-14": [{ type: "off", note: "Rest" }],
+  "2027-01-15": [{ type: "off", note: "Rest" }],
+  "2027-01-16": [
+    {
+      type: "flight",
+      flightNo: "AI 143",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "DEL",
+      arr: "CDG",
+      depTime: "12:25",
+      arrTime: "19:05",
+      airtime: "11h 10m",
+      note: "Outbound (DEL T3 → CDG T2C) · 12:25 IST → 19:05 CET · 11h 10m",
+      crew: {
+        captains: ["Arjun Mehta", "Vikramaditya Singh"],
+        firstOfficers: ["Rishabh Tripathi", "Aastha Nanda"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "layover",
+      location: "CDG",
+      hotel: { name: "Radisson Blu Hotel, Charles De Gaulle Airport", checkIn: "19:35 CET" },
+      note: "Hotel check-in at Radisson Blu Hotel, Charles De Gaulle Airport · 19:35 CET"
+    }
+  ],
+  "2027-01-17": [
+    {
+      type: "layover",
+      location: "CDG",
+      hotel: { name: "Radisson Blu Hotel, Charles De Gaulle Airport", checkOut: "18:35 CET" },
+      duration: "24h 00m",
+      note: "Hotel check-out at Radisson Blu Hotel, Charles De Gaulle Airport · 18:35 CET"
+    },
+    {
+      type: "flight",
+      flightNo: "AI 142",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "CDG",
+      arr: "DEL",
+      depTime: "20:35",
+      arrTime: "10:20+1",
+      airtime: "9h 15m",
+      note: "Return (CDG T2C → DEL T3) · 20:35 CET (Sun 17 Jan 27) → 10:20 IST (+1 day, Mon 18 Jan 27) · 9h 15m",
+      crew: {
+        captains: ["Arjun Mehta", "Vikramaditya Singh"],
+        firstOfficers: ["Rishabh Tripathi", "Aastha Nanda"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    }
+  ],
+  "2027-01-18": [
+    {
+      type: "flight",
+      flightNo: "AI 142",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "CDG",
+      arr: "DEL",
+      arrTime: "10:20",
+      airtime: "9h 15m",
+      continuation: true,
+      continuesFrom: "2027-01-17",
+      showExitIcon: true,
+      note: "Arrival at Indira Gandhi International Airport (DEL Terminal 3) · 10:20 IST · Continued from 17 Jan"
+    },
+    {
+      type: "off",
+      start: "10:20",
+      note: "Post-flight mandatory FTL rest"
+    }
+  ],
+  "2027-01-19": [{ type: "off", note: "Rest" }],
+  "2027-01-20": [{ type: "off", note: "Rest" }],
+  "2027-01-21": [
+    {
+      type: "reserve",
+      reserveLocation: "airport",
+      location: "DEL",
+      start: "11:45",
+      end: "19:00",
+      queue: 29,
+      note: "Airport Standby (ASBY) · Starting Queue 29 · 11:45 AM – 07:00 PM IST"
+    }
+  ],
+  "2027-01-22": [
+    {
+      type: "flight",
+      flightNo: "AI 421",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "DEL",
+      arr: "ATQ",
+      depTime: "08:05",
+      arrTime: "09:25",
+      airtime: "1h 20m",
+      note: "Outbound (DEL T3 → ATQ Main Terminal) · 08:05 IST → 09:25 IST · 1h 20m (09:10 → 10:30 on select Jan schedules)",
+      crew: {
+        captains: ["Rahul Mehra"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Riya Malhotra", "Kabir Verma", "Tanvi Joshi", "Devansh Kapoor", "Sneha Menon",
+          "Harshvardhan Rao", "Nandini Bose", "Kunal Chawla", "Ishita Banerjee", "Aryan Saxena"
+        ]
+      }
+    },
+    {
+      type: "flight",
+      flightNo: "AI 422",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "ATQ",
+      arr: "DEL",
+      depTime: "15:00",
+      arrTime: "16:15",
+      airtime: "1h 15m",
+      note: "Return (ATQ Main Terminal → DEL T3) · 15:00 IST → 16:15–16:25 IST · 1h 15m – 1h 25m",
+      crew: {
+        captains: ["Rahul Mehra"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Riya Malhotra", "Kabir Verma", "Tanvi Joshi", "Devansh Kapoor", "Sneha Menon",
+          "Harshvardhan Rao", "Nandini Bose", "Kunal Chawla", "Ishita Banerjee", "Aryan Saxena"
+        ]
+      }
+    }
+  ],
+  "2027-01-23": [{ type: "off", note: "Rest" }],
+  "2027-01-24": [
+    {
+      type: "flight",
+      flightNo: "AI 441",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "DEL",
+      arr: "BOM",
+      depTime: "17:00",
+      arrTime: "19:25",
+      airtime: "2h 25m",
+      note: "Outbound (DEL T3 → BOM T2) · 17:00 IST → 19:25 IST · 2h 25m · 2 pilots only",
+      crew: {
+        captains: ["Karthik Subramanian"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    },
+    {
+      type: "flight",
+      flightNo: "AI 816",
+      aircraft: "Boeing 777-300ER (B77W)",
+      dep: "BOM",
+      arr: "DEL",
+      depTime: "21:00",
+      arrTime: "23:15",
+      airtime: "2h 15m",
+      note: "Return (BOM T2 → DEL T3) · 21:00 IST → 23:15 IST · 2h 15m · 2 pilots only",
+      crew: {
+        captains: ["Karthik Subramanian"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
+          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
+        ]
+      }
+    }
+  ],
+  "2027-01-25": [
+    {
+      type: "meeting",
+      title: "Meeting · Updated Safety Protocols",
+      location: "Air India Training Academy",
+      start: "10:00",
+      end: "16:00",
+      note: "Discussion of updated safety protocols of flight operations · Air India Training Academy"
+    }
+  ],
+  "2027-01-26": [
+    {
+      type: "meeting",
+      title: "Meeting · Updated Safety Protocols",
+      location: "Air India Training Academy",
+      start: "10:00",
+      end: "16:00",
+      note: "Discussion of updated safety protocols of flight operations · Air India Training Academy"
+    }
+  ],
+  "2027-01-27": [
+    {
+      type: "meeting",
+      title: "Meeting · Updated Safety Protocols",
+      location: "Air India Training Academy",
+      start: "10:00",
+      end: "16:00",
+      note: "Discussion of updated safety protocols of flight operations · Air India Training Academy"
+    }
+  ],
   "2027-01-28": [
     {
       type: "medical",
@@ -3892,6 +4325,57 @@ const ROSTER = {
       start: "12:30",
       end: "16:10",
       note: "Documents: Airline ID card & CPL."
+    }
+  ],
+  "2027-01-29": [
+    {
+      type: "flight",
+      flightNo: "AI 139",
+      aircraft: "Boeing 787-8 Dreamliner (B788)",
+      dep: "DEL",
+      arr: "TLV",
+      depTime: "05:00",
+      arrTime: "08:30",
+      airtime: "7h 00m",
+      note: "Outbound (DEL T3 → TLV T3) · 05:00 IST → 08:30 IST (Israel Standard Time) · 7h 00m block (~6h 45m air time)",
+      crew: {
+        captains: ["Subhadeep Ghosh"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Imran Khan", "Pooja Hegde", "Lalrinpuii Sailo", "Siddharth Kulkarni", "Ningthoujam Rahul",
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair"
+        ]
+      }
+    },
+    {
+      type: "flight",
+      flightNo: "AI 140",
+      aircraft: "Boeing 787-8 Dreamliner (B788)",
+      dep: "TLV",
+      arr: "DEL",
+      depTime: "10:30",
+      arrTime: "19:45",
+      airtime: "5h 45m",
+      note: "Return (TLV T3 → DEL T3) · 10:30 IST (Israel Standard Time) → 19:45 IST · 5h 45m block (~5h 40m air time)",
+      crew: {
+        captains: ["Subhadeep Ghosh"],
+        firstOfficers: ["Rishabh Tripathi"],
+        cabin: [
+          "Imran Khan", "Pooja Hegde", "Lalrinpuii Sailo", "Siddharth Kulkarni", "Ningthoujam Rahul",
+          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair"
+        ]
+      }
+    }
+  ],
+  "2027-01-30": [{ type: "off", note: "Rest" }],
+  "2027-01-31": [
+    {
+      type: "reserve",
+      location: "DEL",
+      start: "02:00",
+      end: "10:00",
+      queue: 56,
+      note: "ASBY · Starting Queue 56 · 02:00 AM – 10:00 AM IST"
     }
   ]
 };
@@ -4833,6 +5317,10 @@ function printActiveCalendar(exportAsPdf){
   if (exportAsPdf) showToast("Choose “Save as PDF” in the print dialog", "fa-file-pdf");
 }
 
+function subscribeScheduleCalendar(){
+  window.location.href = "webcal://cae-crew-accessofficial.onrender.com/calendar.ics";
+}
+
 /* ==========================================================================
    THEME — dark / light mode (toggled from Settings)
    ========================================================================== */
@@ -5381,7 +5869,7 @@ function buildCalendarGrid(monthDate, opts){
     const isToday = dateStr === fmt(TODAY);
     const isSelected = dateStr === opts.selected;
     const events = (opts.eventsMap && opts.eventsMap[dateStr]) || [];
-    const primary = events.find(e => e.type === "conference") || events.find(e => e.type !== "off") || events[0];
+    const primary = events.find(e => e.type === "conference") || events.find(e => e.type === "flight") || events.find(e => e.type !== "off") || events[0];
     const flightSpanClass = opts.showFlightSpans ? flightSpanPosition(dateStr, opts.eventsMap) : "";
 
     let iconHtml = "", codeHtml = "";
@@ -5400,7 +5888,7 @@ function buildCalendarGrid(monthDate, opts){
         iconHtml = `<i class="fa-solid fa-screwdriver-wrench cal-ico" style="color:${primary.urgent ? '#DC2626' : '#D97706'}; font-size:14px;" aria-hidden="true"></i>`;
         codeHtml = `<span class="cal-code" style="${primary.urgent ? 'color:#DC2626; font-weight:800;' : ''}">${primary.calendarCode || "MRO"}</span>`;
       } else if (primary.type === "flight"){
-        const lastFlight = [...events].reverse().find(e => e.type === "flight") || primary;
+        const lastFlight = [...events].reverse().find(e => e.type === "flight" && !e.deadhead) || [...events].reverse().find(e => e.type === "flight") || primary;
         const isExit = primary.continuation || events.some(e => e.continuation) || primary.showExitIcon || dateStr === "2026-09-30";
         if (isExit){
           iconHtml = `<i class="fa-solid fa-right-from-bracket door-orange cal-ico" aria-hidden="true"></i>`;
@@ -5489,8 +5977,8 @@ function buildCalendarGrid(monthDate, opts){
 
 function renderMonthBlockHTML(year, month){
   const label = new Date(year, month, 1).toLocaleDateString("en-US", { month:"long", year:"numeric" });
-  const isUnpublished = (year > 2026); // Jan 2027+
-  const isPublishedHighlight = (year === 2026 && month === 11); // Dec 2026
+  const isUnpublished = (year > 2027 || (year === 2027 && month > 0)); // Feb 2027+
+  const isPublishedHighlight = (year === 2026 && month === 11) || (year === 2027 && month === 0); // Dec 2026 & Jan 2027
   const gridHtml = buildCalendarGrid(new Date(year, month, 1), {
     selected: scheduleSelectedDate,
     eventsMap: SCHEDULE,
@@ -5965,10 +6453,44 @@ function renderFlightPairingSheet(dateStr){
       </div>
     `).join("");
 
+    const layoverItem = items.find(it => it.type === "layover");
+    const renderInlineLayoverRow = (it, mode) => {
+      const hotelName = (it.hotel && it.hotel.name) || it.location || "Layover Hotel";
+      const isCheckout = mode === "checkout";
+      const timeLabel = isCheckout ? "Check-out:" : "Check-in:";
+      const timeVal = isCheckout
+        ? (it.hotel && it.hotel.checkOut ? it.hotel.checkOut : (it.end || "—"))
+        : (it.hotel && it.hotel.checkIn ? `~${it.hotel.checkIn}` : (it.start ? `~${it.start}` : "—"));
+      const subText = isCheckout
+        ? `Hotel Check-out${it.duration ? ` · Layover ${escapeChatText(it.duration)}` : ""}`
+        : "Layover Check-in (Airport / Hotel)";
+      return `
+        <div class="sched-pairing-row" style="background:rgba(180,80,124,0.06);">
+          <div class="sched-pairing-accent" style="background:#B4507C;"></div>
+          <div class="sched-pairing-icon-box">
+            <i class="fa-solid fa-bed" style="color:#B4507C; font-size:17px;" aria-hidden="true"></i>
+          </div>
+          <div class="sched-pairing-col-main">
+            <div class="sched-pairing-title">${escapeChatText(hotelName)}</div>
+            <div class="sched-pairing-sublabel">${subText}</div>
+          </div>
+          <div class="sched-pairing-col-right">
+            <div class="sched-pairing-sublabel">${timeLabel}</div>
+            <div class="sched-pairing-time">${escapeChatText(timeVal)}</div>
+          </div>
+        </div>`;
+    };
+    const layoverBeforeHtml = layoverItem && layoverItem.hotel && layoverItem.hotel.checkOut
+      ? renderInlineLayoverRow(layoverItem, "checkout") : "";
+    const layoverAfterHtml = layoverItem && !(layoverItem.hotel && layoverItem.hotel.checkOut)
+      ? renderInlineLayoverRow(layoverItem, "checkin") : "";
+
     container.innerHTML = `
       <div class="sched-bs-date-title">${titleDate}</div>
       <div class="sched-pairing-card">
         <div class="sched-pairing-header">${dutyHeaderStr}</div>
+
+        ${layoverBeforeHtml}
         
         <!-- Report Row -->
         <div class="sched-pairing-row report-row">
@@ -6014,6 +6536,8 @@ function renderFlightPairingSheet(dateStr){
             <div class="sched-pairing-time">${escapeChatText(releaseStartTime)} – ${escapeChatText(releaseEndTime)}</div>
           </div>
         </div>
+
+        ${layoverAfterHtml}
       </div>
     `;
     return;
@@ -6696,7 +7220,8 @@ const IATA_CITY = {
   DEL:"New Delhi", BOM:"Mumbai", HYD:"Hyderabad", LHR:"London",
   SFO:"San Francisco", JFK:"New York", DXB:"Dubai", SIN:"Singapore",
   MEL:"Melbourne", MAA:"Chennai", VIE:"Vienna", CCU:"Kolkata", ATQ:"Amritsar",
-  YVR:"Vancouver", AMD:"Ahmedabad", FCO:"Rome", EWR:"Newark"
+  YVR:"Vancouver", AMD:"Ahmedabad", FCO:"Rome", EWR:"Newark", SYD:"Sydney", LGW:"London Gatwick",
+  CDG:"Paris", TLV:"Tel Aviv"
 };
 
 function getBidPeriodDate(){

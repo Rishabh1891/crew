@@ -1,0 +1,42 @@
+name: Refresh Apple Calendar feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "calendar-sync.js"
+      - "scripts/build-calendar-feed.js"
+      - ".github/workflows/calendar-feed.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-calendar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out roster
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate calendar feed
+        run: node scripts/build-calendar-feed.js
+
+      - name: Publish updated feed file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calendar.ics
+          if git diff --cached --quiet; then
+            echo "Calendar feed is already current"
+            exit 0
+          fi
+          git commit -m "Refresh Apple Calendar feed"
+          git push
