@@ -3004,6 +3004,7 @@ const DUTY_TYPES = {
   maintenance:{ icon: "fa-screwdriver-wrench", bg: "#FEF2F2", fg: "#DC2626", label: "Aircraft Visit · MRO" },
   layover:  { icon: "fa-bed",              bg: "#F3E3EC", fg: "#B4507C", label: "Layover" },
   leave:    { icon: "fa-umbrella-beach",   bg: "#FEF3C7", fg: "#D97706", label: "Leave" },
+  pending:  { icon: "fa-circle",           bg: "#FEE2E2", fg: "#DC2626", label: "Roster Block" },
   off:      { icon: "fa-star",             bg: "#FCE7F3", fg: "#D12B6D", label: "Rest Day" }
 };
 
@@ -3753,42 +3754,10 @@ const ROSTER = {
   "2026-12-26": [{ type: "leave", leaveCode: "CL", note: "Casual Leave" }],
   "2026-12-27": [
     {
-      type: "flight",
-      flightNo: "AI 929",
-      aircraft: "Boeing 787-8 (B788)",
-      dep: "DEL",
-      arr: "DXB",
-      depTime: "07:30",
-      arrTime: "10:15",
-      airtime: "4h 15m",
-      note: "Outbound (DEL → DXB) · Take-off 07:30 AM IST · Landing 10:15 AM GST · Air / Block Time: 4h 15m",
-      crew: {
-        captains: ["Sajjan Mooja"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
-          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
-        ]
-      }
-    },
-    {
-      type: "flight",
-      flightNo: "AI 930",
-      aircraft: "Boeing 787-8 (B788)",
-      dep: "DXB",
-      arr: "DEL",
-      depTime: "11:45",
-      arrTime: "16:55",
-      airtime: "3h 40m",
-      note: "Return (DXB → DEL) · Take-off 11:45 AM GST · Landing 04:55 PM IST · Air / Block Time: 3h 40m",
-      crew: {
-        captains: ["Sajjan Mooja"],
-        firstOfficers: ["Rishabh Tripathi"],
-        cabin: [
-          "Simran Kaur", "Aarav Sharma", "Ananya Iyer", "Rohan Desai", "Meera Nair",
-          "Aditya Reddy", "Sayantani Roy", "Chirag Patel", "Dimple Bordoloi", "Tenzin Dolma"
-        ]
-      }
+      type: "pending",
+      title: "Roster Block",
+      location: "DEL",
+      note: "Awaiting duty assignment · TBD"
     }
   ],
   "2026-12-28": [{ type: "off", note: "Rest" }],
@@ -5889,6 +5858,9 @@ function buildCalendarGrid(monthDate, opts){
       } else if (primary.type === "layover"){
         iconHtml = `<i class="fa-solid fa-bed layover-magenta cal-ico" aria-hidden="true"></i>`;
         codeHtml = `<span class="cal-code">LVYR</span>`;
+      } else if (primary.type === "pending"){
+        iconHtml = `<i class="fa-solid fa-circle cal-ico" style="color:#DC2626;font-size:11px;" aria-hidden="true"></i>`;
+        codeHtml = `<span class="cal-code">TBD</span>`;
       } else if (primary.type === "leave"){
         iconHtml = `<i class="fa-solid ${primary.leaveCode === "SL" ? "fa-kit-medical medical-red" : "fa-umbrella-beach leave-amber"} cal-ico" aria-hidden="true"></i>`;
         codeHtml = `<span class="cal-code">${primary.leaveCode || "CL"}</span>`;
@@ -6520,16 +6492,17 @@ function renderFlightPairingSheet(dateStr){
     const location = item.location || CURRENT_USER.base || "DEL";
     const start = item.start || "--";
     const end = item.end || "--";
-    const isUrgent = item.urgent;
+    const isUrgent = Boolean(item.urgent);
+    const isPending = item.type === "pending";
 
-    let iconContent = `<i class="fa-solid ${meta.icon}" style="color:${isUrgent ? '#DC2626' : meta.fg}; font-size:18px;"></i>`;
+    let iconContent = `<i class="fa-solid ${meta.icon}" style="color:${(isUrgent || isPending) ? '#DC2626' : meta.fg}; font-size:${isPending ? '12px' : '18px'};"></i>`;
     if (item.iconUrl) {
       iconContent = `<img src="${item.iconUrl}" alt="${escapeChatText(item.type)}" style="width:22px;height:20px;object-fit:contain;display:block;">`;
     }
 
     return `
       <div class="sched-pairing-row">
-        <div class="sched-pairing-accent ${isUrgent ? 'accent-red' : 'accent-amber'}"></div>
+        <div class="sched-pairing-accent ${(isUrgent || isPending) ? 'accent-red' : 'accent-amber'}"></div>
         <div class="sched-pairing-icon-box">
           ${iconContent}
         </div>
