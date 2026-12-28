@@ -206,6 +206,65 @@ input{ font-family:inherit; }
 .upnext-layover-title{ font-weight:700; font-size:12.5px; color:var(--ink); }
 .upnext-layover-time{ font-size:11px; color:var(--ink-muted); margin-top:2px; }
 
+/* ---- Time Zone Tags, Adjustment Banner & Mode Toggle ---- */
+.tz-tag{
+  display:inline-flex; align-items:center; gap:3px;
+  font-family:var(--font-mono); font-size:9.5px; font-weight:700;
+  padding:1.5px 6px; border-radius:6px; letter-spacing:.25px;
+  background:rgba(37, 99, 235, 0.10); color:#1D4ED8;
+  vertical-align:middle; white-space:nowrap;
+}
+.tz-tag.foreign{
+  background:rgba(124, 58, 237, 0.11); color:#6D28D9;
+}
+:root[data-theme="dark"] .tz-tag{
+  background:rgba(96, 165, 250, 0.18); color:#93C5FD;
+}
+:root[data-theme="dark"] .tz-tag.foreign{
+  background:rgba(167, 139, 250, 0.20); color:#C4B5FD;
+}
+.tz-mode-toggle{
+  display:inline-flex; align-items:center; gap:2px; padding:2px;
+  background:var(--card-alt, #F3F4F6); border:1px solid var(--cae-border, #E5E7EB);
+  border-radius:9px;
+}
+:root[data-theme="dark"] .tz-mode-toggle{
+  background:#141923; border-color:#2D3748;
+}
+.tz-mode-btn{
+  border:none; background:transparent; color:var(--ink-muted, #6B7280);
+  font-size:10px; font-weight:700; padding:3px 7px; border-radius:7px;
+  cursor:pointer; line-height:1.2; transition:background .15s, color .15s;
+}
+.tz-mode-btn.active{
+  background:var(--cae-blue, #2563EB); color:#FFFFFF;
+}
+.sched-pairing-header.has-tz-toggle{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+}
+.account-subpanel{
+  display:none;
+  margin:-4px 0 8px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:var(--card-alt, #F8FAFC);
+  border:1px solid var(--cae-border, #E5E7EB);
+}
+.account-subpanel.open{ display:block; }
+:root[data-theme="dark"] .account-subpanel{
+  background:#141923;
+  border-color:#2D3748;
+}
+.account-subpanel-meta{
+  font-size:11.5px; color:var(--ink-muted); margin-bottom:10px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.account-tz-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.account-tz-label{ font-size:13px; font-weight:600; color:var(--ink); }
+.account-tz-sub{ font-size:11px; color:var(--ink-muted); margin-top:1px; }
+
 /* ---- quick action circles ---- */
 .quick-actions{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:6px; }
 .qa-btn{ background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:8px; padding:6px 0; }
@@ -2741,7 +2800,7 @@ body{ background:var(--bg-outer); }
             </div>
             <table class="profile-table">
               <tr><td>Full Name</td><td>Rishabh Tripathi</td></tr>
-              <tr><td>ID No.</td><td>24657463</td></tr>
+              <tr><td>ID No.</td><td>84657463</td></tr>
               <tr><td>Email</td><td>rishabh.tripathi@airindia.com</td></tr>
               <tr><td>Phone No.</td><td>+91-9729816903</td></tr>
               <tr><td>Father's Name</td><td>Mr. Jitender Tripathi</td></tr>
@@ -2932,13 +2991,30 @@ body{ background:var(--bg-outer); }
           </div>
           <i class="fa-solid fa-chevron-right chev"></i>
         </div>
-        <div class="settings-row" onclick="showToast('Opening account details', 'fa-user')">
+        <div class="settings-row" onclick="toggleAccountSettings()">
           <div class="settings-row-icon"><i class="fa-solid fa-user"></i></div>
           <div class="settings-row-text">
             <div class="settings-row-title">Account</div>
-            <div class="settings-row-sub">Profile &amp; crew ID details</div>
+            <div class="settings-row-sub">Profile, crew ID &amp; time zone</div>
           </div>
-          <i class="fa-solid fa-chevron-right chev"></i>
+          <i class="fa-solid fa-chevron-right chev" id="account-settings-chev" style="transition:transform .2s;"></i>
+        </div>
+        <div id="account-settings-panel" class="account-subpanel">
+          <div class="account-subpanel-meta">
+            <span><strong>Rishabh Tripathi</strong> · First Officer</span>
+            <span>Base: <strong>DEL</strong></span>
+          </div>
+          <div class="account-tz-row">
+            <div>
+              <div class="account-tz-label">Roster Time Zone</div>
+              <div class="account-tz-sub">Adjust flight times across sectors</div>
+            </div>
+            <div class="tz-mode-toggle" id="account-tz-toggle" role="group" aria-label="Roster time zone">
+              <button type="button" class="tz-mode-btn" data-tz-mode="local" onclick="setRosterTzMode('local')">Local</button>
+              <button type="button" class="tz-mode-btn" data-tz-mode="ist" onclick="setRosterTzMode('ist')">IST</button>
+              <button type="button" class="tz-mode-btn" data-tz-mode="utc" onclick="setRosterTzMode('utc')">UTC</button>
+            </div>
+          </div>
         </div>
         <div class="settings-row" onclick="showToast('Opening help & support', 'fa-circle-question')">
           <div class="settings-row-icon"><i class="fa-solid fa-circle-question"></i></div>
@@ -2967,6 +3043,62 @@ body{ background:var(--bg-outer); }
 // "Today" always tracks the real device date, so the Dashboard's
 // "Today's Roster" card and the Schedule calendar stay in sync with it.
 const TODAY = new Date();
+
+const AIRPORT_TZ = {
+  DEL: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  BOM: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  AMD: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  ATQ: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  MAA: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  HYD: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  CCU: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  BLR: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  COK: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  GOI: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  PNQ: { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 },
+  DXB: { tz: "Asia/Dubai", country: "AE", abbr: "GST", offsetMin: 240 },
+  AUH: { tz: "Asia/Dubai", country: "AE", abbr: "GST", offsetMin: 240 },
+  SHJ: { tz: "Asia/Dubai", country: "AE", abbr: "GST", offsetMin: 240 },
+  SIN: { tz: "Asia/Singapore", country: "SG", abbr: "SGT", offsetMin: 480 },
+  SYD: { tz: "Australia/Sydney", country: "AU", abbr: "AEDT", offsetMin: 660 },
+  MEL: { tz: "Australia/Melbourne", country: "AU", abbr: "AEDT", offsetMin: 660 },
+  BNE: { tz: "Australia/Brisbane", country: "AU", abbr: "AEST", offsetMin: 600 },
+  CDG: { tz: "Europe/Paris", country: "FR", abbr: "CET", offsetMin: 60 },
+  ORY: { tz: "Europe/Paris", country: "FR", abbr: "CET", offsetMin: 60 },
+  LHR: { tz: "Europe/London", country: "GB", abbr: "GMT", offsetMin: 0 },
+  LGW: { tz: "Europe/London", country: "GB", abbr: "GMT", offsetMin: 0 },
+  BHX: { tz: "Europe/London", country: "GB", abbr: "GMT", offsetMin: 0 },
+  TLV: { tz: "Asia/Jerusalem", country: "IL", abbr: "IST (IL)", offsetMin: 120 },
+  VIE: { tz: "Europe/Vienna", country: "AT", abbr: "CET", offsetMin: 60 },
+  FCO: { tz: "Europe/Rome", country: "IT", abbr: "CET", offsetMin: 60 },
+  MXP: { tz: "Europe/Rome", country: "IT", abbr: "CET", offsetMin: 60 },
+  FRA: { tz: "Europe/Berlin", country: "DE", abbr: "CET", offsetMin: 60 },
+  MUC: { tz: "Europe/Berlin", country: "DE", abbr: "CET", offsetMin: 60 },
+  AMS: { tz: "Europe/Amsterdam", country: "NL", abbr: "CET", offsetMin: 60 },
+  ZRH: { tz: "Europe/Zurich", country: "CH", abbr: "CET", offsetMin: 60 },
+  JFK: { tz: "America/New_York", country: "US", abbr: "EST", offsetMin: -300 },
+  EWR: { tz: "America/New_York", country: "US", abbr: "EST", offsetMin: -300 },
+  ORD: { tz: "America/Chicago", country: "US", abbr: "CST", offsetMin: -360 },
+  IAD: { tz: "America/New_York", country: "US", abbr: "EST", offsetMin: -300 },
+  SFO: { tz: "America/Los_Angeles", country: "US", abbr: "PST", offsetMin: -480 },
+  LAX: { tz: "America/Los_Angeles", country: "US", abbr: "PST", offsetMin: -480 },
+  YVR: { tz: "America/Vancouver", country: "CA", abbr: "PST", offsetMin: -480 },
+  YYZ: { tz: "America/Toronto", country: "CA", abbr: "EST", offsetMin: -300 },
+  HND: { tz: "Asia/Tokyo", country: "JP", abbr: "JST", offsetMin: 540 },
+  NRT: { tz: "Asia/Tokyo", country: "JP", abbr: "JST", offsetMin: 540 },
+  BKK: { tz: "Asia/Bangkok", country: "TH", abbr: "ICT", offsetMin: 420 },
+  DOH: { tz: "Asia/Qatar", country: "QA", abbr: "AST", offsetMin: 180 },
+  RUH: { tz: "Asia/Riyadh", country: "SA", abbr: "AST", offsetMin: 180 },
+  JED: { tz: "Asia/Riyadh", country: "SA", abbr: "AST", offsetMin: 180 },
+  KTM: { tz: "Asia/Kathmandu", country: "NP", abbr: "NPT", offsetMin: 345 },
+  CMB: { tz: "Asia/Colombo", country: "LK", abbr: "IST (LK)", offsetMin: 330 },
+  KUL: { tz: "Asia/Kuala_Lumpur", country: "MY", abbr: "MYT", offsetMin: 480 },
+  HKG: { tz: "Asia/Hong_Kong", country: "HK", abbr: "HKT", offsetMin: 480 }
+};
+
+let rosterTzMode = (function(){
+  try { return localStorage.getItem("cae-roster-tz") || "local"; } catch(e) { return "local"; }
+})(); // "local" | "ist" | "utc"
 
 const CURRENT_USER = {
   name: "Rishabh Tripathi",
@@ -4821,9 +4953,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "Okay but be sure to send the documents. Please don't be delay. Thank you.",
-    time: "04:38 PM",
-    date: "21 Dec 2026"
+    preview: "Sure, i will give you the subscription tomorrow. Good night.",
+    time: "12:04 AM",
+    date: "29 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -5100,7 +5232,9 @@ const CHAT_MESSAGES = [
     {"direction": "outgoing", "text": "Hey swati, simulation section has been done. Rest i am left with paperwork.", "time": "04:35 PM", "date": "21 Dec 2026"},
     {"direction": "outgoing", "text": "I am not feeling well due to continuous travel for past 48 hours. I am going home and will submit the docs via email.", "time": "04:35 PM"},
     {"direction": "incoming", "text": "Hey captain", "time": "04:38 PM"},
-    {"direction": "incoming", "text": "Okay but be sure to send the documents. Please don't be delay. Thank you.", "time": "04:38 PM"}
+    {"direction": "incoming", "text": "Okay but be sure to send the documents. Please don't be delay. Thank you.", "time": "04:38 PM"},
+    {"direction": "outgoing", "text": "Hey Swati please give me subscription to IGPs mail.", "time": "07:54 PM", "date": "28 Dec 2026"},
+    {"direction": "incoming", "text": "Sure, i will give you the subscription tomorrow. Good night.", "time": "12:04 AM", "date": "29 Dec 2026"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -5301,7 +5435,21 @@ function toggleTheme(isDark){
    ========================================================================== */
 function openSettings(){
   applyTheme(getSavedTheme());
+  syncAccountTzButtons();
   document.getElementById("settings-overlay").classList.add("show");
+}
+function toggleAccountSettings(){
+  const panel = document.getElementById("account-settings-panel");
+  const chev = document.getElementById("account-settings-chev");
+  if (!panel) return;
+  const open = panel.classList.toggle("open");
+  if (chev) chev.style.transform = open ? "rotate(90deg)" : "";
+  if (open) syncAccountTzButtons();
+}
+function syncAccountTzButtons(){
+  document.querySelectorAll("#account-tz-toggle .tz-mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-tz-mode") === rosterTzMode);
+  });
 }
 function closeSettings(){
   document.getElementById("settings-overlay").classList.remove("show");
@@ -5485,6 +5633,111 @@ const findTodayRosterItem = () => {
   return { date: res.date, item: res.items[0] };
 };
 
+function formatUtcOffsetLabel(offsetMin){
+  if (offsetMin === 0) return "UTC+0";
+  const sign = offsetMin >= 0 ? "+" : "-";
+  const abs = Math.abs(offsetMin);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return m ? `UTC${sign}${h}:${String(m).padStart(2, "0")}` : `UTC${sign}${h}`;
+}
+
+function formatDiffFromIst(offsetMin){
+  const diff = offsetMin - 330;
+  if (diff === 0) return "Same as IST";
+  const sign = diff > 0 ? "+" : "-";
+  const abs = Math.abs(diff);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  const dur = m ? `${h}h ${String(m).padStart(2, "0")}m` : `${h}h`;
+  return `${sign}${dur} ${diff > 0 ? "ahead of" : "behind"} IST`;
+}
+
+function getAirportTzInfo(iata, dateStr, overrideTag){
+  const code = String(iata || "").toUpperCase();
+  const base = AIRPORT_TZ[code] || { tz: "Asia/Kolkata", country: "IN", abbr: "IST", offsetMin: 330 };
+  let offsetMin = base.offsetMin;
+  let abbr = overrideTag || base.abbr;
+  if (dateStr && typeof Intl !== "undefined" && Intl.DateTimeFormat){
+    try {
+      const refDate = new Date(`${dateStr}T12:00:00Z`);
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: base.tz,
+        timeZoneName: "shortOffset"
+      }).formatToParts(refDate);
+      const offPart = (parts.find(p => p.type === "timeZoneName") || {}).value || "";
+      const gm = offPart.match(/GMT([+-])(\d{1,2})(?::(\d{2}))?/);
+      if (gm){
+        offsetMin = (gm[1] === "-" ? -1 : 1) * (Number(gm[2]) * 60 + Number(gm[3] || 0));
+      } else if (offPart === "GMT" || offPart === "UTC"){
+        offsetMin = 0;
+      }
+      if (!overrideTag){
+        const shortParts = new Intl.DateTimeFormat("en-US", {
+          timeZone: base.tz,
+          timeZoneName: "short"
+        }).formatToParts(refDate);
+        const sVal = (shortParts.find(p => p.type === "timeZoneName") || {}).value || "";
+        if (sVal && !sVal.startsWith("GMT")){
+          abbr = base.country === "IL" && sVal === "IST" ? "IST (IL)" : sVal;
+        }
+      }
+    } catch(e){}
+  }
+  const isForeign = base.country !== "IN" || Boolean(overrideTag);
+  return {
+    iata: code,
+    country: base.country,
+    tz: base.tz,
+    abbr,
+    offsetMin,
+    utcLabel: formatUtcOffsetLabel(offsetMin),
+    diffLabel: formatDiffFromIst(offsetMin),
+    isForeign
+  };
+}
+
+function convertStationTime(timeStr, fromOffsetMin, toOffsetMin){
+  if (!timeStr || timeStr === "—") return timeStr;
+  const match = String(timeStr).trim().match(/^(\d{1,2}):(\d{2})(?:\s*([+-]\d+))?$/);
+  if (!match) return timeStr;
+  const baseDayShift = match[3] ? parseInt(match[3], 10) : 0;
+  let totalMin = Number(match[1]) * 60 + Number(match[2]) + (toOffsetMin - fromOffsetMin) + baseDayShift * 1440;
+  let dayShift = 0;
+  while (totalMin < 0){ totalMin += 1440; dayShift -= 1; }
+  while (totalMin >= 1440){ totalMin -= 1440; dayShift += 1; }
+  const hh = String(Math.floor(totalMin / 60)).padStart(2, "0");
+  const mm = String(totalMin % 60).padStart(2, "0");
+  const suffix = dayShift > 0 ? `+${dayShift}` : (dayShift < 0 ? `${dayShift}` : "");
+  return `${hh}:${mm}${suffix}`;
+}
+
+function displayFlightClock(timeStr, localOffsetMin, localAbbr){
+  if (!timeStr || timeStr === "—") return { time: timeStr || "—", tag: localAbbr };
+  if (rosterTzMode === "ist") return { time: convertStationTime(timeStr, localOffsetMin, 330), tag: "IST" };
+  if (rosterTzMode === "utc") return { time: convertStationTime(timeStr, localOffsetMin, 0), tag: "UTC" };
+  return { time: timeStr, tag: localAbbr };
+}
+
+function buildFlightTzSummary(flight, dateStr){
+  const depTz = getAirportTzInfo(flight.dep, dateStr, flight.depTz);
+  const arrTz = getAirportTzInfo(flight.arr, dateStr, flight.arrTz);
+  const isIntl = depTz.isForeign || arrTz.isForeign;
+  return { isIntl, depTz, arrTz };
+}
+
+function setRosterTzMode(mode){
+  rosterTzMode = mode;
+  try { localStorage.setItem("cae-roster-tz", mode); } catch(e) {}
+  syncAccountTzButtons();
+  renderDashboard();
+  if (typeof scheduleSelectedDate === "string" && scheduleSelectedDate){
+    renderFlightPairingSheet(scheduleSelectedDate);
+  }
+  const labels = { local: "Station Local", ist: "Home Base (IST)", utc: "Zulu (UTC)" };
+  if (typeof showToast === "function") showToast(`Time zone: ${labels[mode] || mode}`, "fa-globe");
+}
+
 function renderDashboard(){
   const { date, items } = findTodayRosterItems();
   const card = document.getElementById("up-next-card");
@@ -5551,6 +5804,9 @@ function renderDashboard(){
             </div>`;
         }
         const airtime = it.airtime || fmtHrsMins(flightDurationMinutes(it));
+        const tzInfo = buildFlightTzSummary(it, date);
+        const depDisp = displayFlightClock(it.depTime, tzInfo.depTz.offsetMin, tzInfo.depTz.abbr);
+        const arrDisp = displayFlightClock(it.arrTime, tzInfo.arrTz.offsetMin, tzInfo.arrTz.abbr);
         sectorsHtml += `
           <div class="upnext-sector-item">
             <div class="upnext-sector-head">
@@ -5558,9 +5814,9 @@ function renderDashboard(){
               <div class="upnext-sector-airtime">${airtime}</div>
             </div>
             <div class="upnext-route">
-              <div class="up-pt"><div class="code">${it.dep}</div><div class="time">${it.depTime}</div></div>
+              <div class="up-pt"><div class="code">${it.dep}</div><div class="time">${depDisp.time} <span class="tz-tag ${tzInfo.depTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${depDisp.tag}</span></div></div>
               <div class="up-line"><i class="fa-solid fa-plane"></i></div>
-              <div class="up-pt"><div class="code">${it.arr}</div><div class="time">${it.arrTime}</div></div>
+              <div class="up-pt"><div class="code">${it.arr}</div><div class="time">${arrDisp.time} <span class="tz-tag ${tzInfo.arrTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${arrDisp.tag}</span></div></div>
             </div>
           </div>`;
       } else if (it.type === "layover") {
@@ -5581,6 +5837,11 @@ function renderDashboard(){
     const statusBadgeText = allLayovers.length
       ? `Published · ${allFlights.length} Sectors + Layover`
       : `Published · ${allFlights.length} Sectors`;
+    const hasIntlPairing = allFlights.some(f => buildFlightTzSummary(f, date).isIntl);
+    const firstDepTz = getAirportTzInfo(firstFlight.dep, date, firstFlight.depTz);
+    const lastArrTz = getAirportTzInfo(lastFlight.arr, date, lastFlight.arrTz);
+    const startDisp = displayFlightClock(firstFlight.depTime, firstDepTz.offsetMin, firstDepTz.abbr);
+    const endDisp = displayFlightClock(lastFlight.arrTime, lastArrTz.offsetMin, lastArrTz.abbr);
 
     card.innerHTML = `
       <div class="upnext-top">
@@ -5592,13 +5853,16 @@ function renderDashboard(){
       <div class="upnext-sectors">${sectorsHtml}</div>
       <div class="upnext-grid">
         <div class="up-field"><div class="up-field-label">Base</div><div class="up-field-value">${firstFlight.dep}</div></div>
-        <div class="up-field"><div class="up-field-label">Duty Start</div><div class="up-field-value">${firstFlight.depTime}</div></div>
-        <div class="up-field"><div class="up-field-label">Duty End</div><div class="up-field-value">${lastFlight.arrTime}</div></div>
+        <div class="up-field"><div class="up-field-label">Duty Start</div><div class="up-field-value">${startDisp.time} ${startDisp.tag}</div></div>
+        <div class="up-field"><div class="up-field-label">Duty End</div><div class="up-field-value">${endDisp.time} ${endDisp.tag}</div></div>
       </div>`;
   } else {
     const item = items[0] || { type:"off", note:"Rest" };
     const isFlight = item.type === "flight";
     const meta = dutyMeta(item.type);
+    const singleTz = isFlight ? buildFlightTzSummary(item, date) : null;
+    const sDepDisp = isFlight ? displayFlightClock(item.continuation ? "—" : item.depTime, singleTz.depTz.offsetMin, singleTz.depTz.abbr) : null;
+    const sArrDisp = isFlight ? displayFlightClock(item.arrTime, singleTz.arrTz.offsetMin, singleTz.arrTz.abbr) : null;
 
     card.innerHTML = `
       <div class="upnext-top">
@@ -5608,14 +5872,14 @@ function renderDashboard(){
       <div class="upnext-duty">${isFlight ? (item.continuation ? `Arrival · ${item.flightNo}` : item.flightNo) : (item.title || (isRest ? (item.note || "Rest") : item.leaveCode === "SL" ? "Medical Leave (SL)" : item.type === "training" ? "Training" : ["easaTest", "medical"].includes(item.type) ? meta.label : meta.label + " (" + meta.label.toUpperCase() + ")"))}</div>
       ${isFlight ? `
         <div class="upnext-route">
-          <div class="up-pt"><div class="code">${item.dep}</div><div class="time">${item.continuation ? "—" : item.depTime}</div></div>
+          <div class="up-pt"><div class="code">${item.dep}</div><div class="time">${item.continuation ? "—" : `${sDepDisp.time} <span class="tz-tag ${singleTz.depTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${sDepDisp.tag}</span>`}</div></div>
           <div class="up-line"><i class="fa-solid fa-plane"></i></div>
-          <div class="up-pt"><div class="code">${item.arr}</div><div class="time">${item.arrTime}</div></div>
+          <div class="up-pt"><div class="code">${item.arr}</div><div class="time">${sArrDisp.time} <span class="tz-tag ${singleTz.arrTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${sArrDisp.tag}</span></div></div>
         </div>
         <div class="upnext-grid">
           <div class="up-field"><div class="up-field-label">${item.continuation ? "Arrival" : "Location"}</div><div class="up-field-value">${item.continuation ? item.arr : item.dep}</div></div>
-          <div class="up-field"><div class="up-field-label">${item.continuation ? "Time" : "Start"}</div><div class="up-field-value">${item.continuation ? item.arrTime : item.depTime}</div></div>
-          <div class="up-field"><div class="up-field-label">${item.continuation ? "Flight" : "End"}</div><div class="up-field-value">${item.continuation ? item.flightNo : item.arrTime}</div></div>
+          <div class="up-field"><div class="up-field-label">${item.continuation ? "Time" : "Start"}</div><div class="up-field-value">${item.continuation ? `${sArrDisp.time} ${sArrDisp.tag}` : `${sDepDisp.time} ${sDepDisp.tag}`}</div></div>
+          <div class="up-field"><div class="up-field-label">${item.continuation ? "Flight" : "End"}</div><div class="up-field-value">${item.continuation ? item.flightNo : `${sArrDisp.time} ${sArrDisp.tag}`}</div></div>
         </div>` : isRest ? `
         <div class="upnext-grid">
           <div class="up-field"><div class="up-field-label">Status</div><div class="up-field-value">No duties scheduled</div></div>
@@ -5691,10 +5955,18 @@ function renderUpcomingDuties(){
     row.className = "crew-agenda-row";
     const flightRoute = flights.length > 1 ? `${flights[0].dep} → ${flights.map(item => item.arr).join(" → ")}` : `${duty.dep} → ${duty.arr}`;
     const title = flights.length > 1 ? `${flights.map(item => item.flightNo).join(" + ")} · ${flightRoute}` : duty.type === "flight" ? `${duty.flightNo} · ${duty.dep} → ${duty.arr}` : duty.leaveCode === "SL" ? "Medical Leave · SL" : meta.label;
+    const formatAgendaFlightTiming = (item) => {
+      const tz = buildFlightTzSummary(item, date);
+      if (item.continuation) return `Arrival ${item.arrTime} ${tz.arrTz.abbr}`;
+      if (item.depTime && item.arrTime){
+        return `${item.depTime} ${tz.depTz.abbr}–${item.arrTime} ${tz.arrTz.abbr}`;
+      }
+      return `Arrival ${item.arrTime || ""}`;
+    };
     const timing = flights.length > 1
-      ? flights.map(item => item.depTime && item.arrTime ? `${item.depTime}–${item.arrTime}` : `Arrival ${item.arrTime || ""}`).join(" · ")
+      ? flights.map(formatAgendaFlightTiming).join(" · ")
       : duty.type === "flight"
-        ? duty.continuation ? `Arrival ${duty.arrTime}` : `${duty.depTime}–${duty.arrTime}${duty.airtime ? ` · ${duty.airtime}` : ""}`
+        ? `${formatAgendaFlightTiming(duty)}${!duty.continuation && duty.airtime ? ` · ${duty.airtime}` : ""}`
         : [duty.start, duty.end].filter(Boolean).join("–");
     const supportingDetail = duty.type === "reserve"
       ? duty.info || (duty.queue ? `Queue ${duty.queue}` : duty.location)
@@ -6386,8 +6658,18 @@ function renderFlightPairingSheet(dateStr){
     const dutyHeaderStr = `${startDayStr} ${reportTime} – ${endDayStr} ${releaseEndTime} (${durHours})`;
     const reportLocation = f0.dep || "DEL";
     const releaseLocation = fLast.arr || "DEL";
+    const hasIntlFlight = flights.some(f => buildFlightTzSummary(f, effectiveDate).isIntl);
+    const reportTz = getAirportTzInfo(reportLocation, effectiveDate, f0.depTz);
+    const releaseTz = getAirportTzInfo(releaseLocation, effectiveDate, fLast.arrTz);
+    const reportDisp = displayFlightClock(reportTime, reportTz.offsetMin, reportTz.abbr);
+    const releaseStartDisp = displayFlightClock(releaseStartTime, releaseTz.offsetMin, releaseTz.abbr);
+    const releaseEndDisp = displayFlightClock(releaseEndTime, releaseTz.offsetMin, releaseTz.abbr);
 
-    const flightRowsHtml = flights.map(flight => `
+    const flightRowsHtml = flights.map(flight => {
+      const tzSummary = buildFlightTzSummary(flight, effectiveDate);
+      const depDisp = displayFlightClock(flight.depTime, tzSummary.depTz.offsetMin, tzSummary.depTz.abbr);
+      const arrDisp = displayFlightClock(flight.arrTime, tzSummary.arrTz.offsetMin, tzSummary.arrTz.abbr);
+      return `
       <div class="sched-pairing-row flight-row clickable" onclick="openCrewOnFlight('${escapeQuotes(flight.flightNo)}', '${effectiveDate}')" title="Tap to view crew">
         <div class="sched-pairing-accent accent-slate"></div>
         <div class="sched-pairing-icon-box">
@@ -6398,18 +6680,18 @@ function renderFlightPairingSheet(dateStr){
           <div class="sched-pairing-flight-track">
             <div class="sched-track-cell">
               <span class="sched-pairing-sublabel">Departs from</span>
-              <span class="sched-pairing-code">${escapeChatText(flight.dep)} ${escapeChatText(flight.depTime)}</span>
+              <span class="sched-pairing-code">${escapeChatText(flight.dep)} ${escapeChatText(depDisp.time)} <span class="tz-tag ${tzSummary.depTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${escapeChatText(depDisp.tag)}</span></span>
             </div>
             <div class="sched-track-arrow">→</div>
             <div class="sched-track-cell">
               <span class="sched-pairing-sublabel">Arrives in</span>
-              <span class="sched-pairing-code">${escapeChatText(flight.arr)} ${escapeChatText(flight.arrTime)}</span>
+              <span class="sched-pairing-code">${escapeChatText(flight.arr)} ${escapeChatText(arrDisp.time)} <span class="tz-tag ${tzSummary.arrTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${escapeChatText(arrDisp.tag)}</span></span>
             </div>
           </div>
         </div>
         <i class="fa-solid fa-chevron-right" style="color:#9CA3AF; font-size:12px; margin-left:8px;" aria-hidden="true"></i>
-      </div>
-    `).join("");
+      </div>`;
+    }).join("");
 
     const layoverItem = items.find(it => it.type === "layover");
     const renderInlineLayoverRow = (it, mode) => {
@@ -6446,7 +6728,9 @@ function renderFlightPairingSheet(dateStr){
     container.innerHTML = `
       <div class="sched-bs-date-title">${titleDate}</div>
       <div class="sched-pairing-card">
-        <div class="sched-pairing-header">${dutyHeaderStr}</div>
+        <div class="sched-pairing-header">
+          <span>${dutyHeaderStr}</span>
+        </div>
 
         ${layoverBeforeHtml}
         
@@ -6467,7 +6751,7 @@ function renderFlightPairingSheet(dateStr){
           </div>
           <div class="sched-pairing-col-right">
             <div class="sched-pairing-sublabel">Start:</div>
-            <div class="sched-pairing-time">${escapeChatText(reportTime)}</div>
+            <div class="sched-pairing-time">${escapeChatText(reportDisp.time)} <span class="tz-tag ${reportTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${escapeChatText(reportDisp.tag)}</span></div>
           </div>
         </div>
 
@@ -6491,7 +6775,7 @@ function renderFlightPairingSheet(dateStr){
           </div>
           <div class="sched-pairing-col-right">
             <div class="sched-pairing-sublabel">Start: &nbsp; End:</div>
-            <div class="sched-pairing-time">${escapeChatText(releaseStartTime)} – ${escapeChatText(releaseEndTime)}</div>
+            <div class="sched-pairing-time">${escapeChatText(releaseStartDisp.time)} – ${escapeChatText(releaseEndDisp.time)} <span class="tz-tag ${releaseTz.isForeign && rosterTzMode === "local" ? "foreign" : ""}">${escapeChatText(releaseEndDisp.tag)}</span></div>
           </div>
         </div>
 
