@@ -3910,7 +3910,11 @@ const ROSTER = {
       note: "Awaiting duty assignment · TBD"
     }
   ],
-  "2026-12-30": [
+  "2026-12-30": [{ type: "leave", leaveCode: "HE", emoji: "❄️", title: "Holiday Entitled Leave", note: "Holiday Entitled Leave ❄️" }],
+  "2026-12-31": [{ type: "leave", leaveCode: "HE", emoji: "❄️", title: "Holiday Entitled Leave", note: "Holiday Entitled Leave ❄️" }],
+  "2027-01-01": [{ type: "leave", leaveCode: "HE", emoji: "❄️", title: "Holiday Entitled Leave", note: "Holiday Entitled Leave ❄️" }],
+  "2027-01-02": [{ type: "leave", leaveCode: "HE", emoji: "❄️", title: "Holiday Entitled Leave", note: "Holiday Entitled Leave ❄️" }],
+  "2027-01-03": [
     {
       type: "flight",
       flightNo: "AI 2382",
@@ -3921,7 +3925,7 @@ const ROSTER = {
       depTime: "13:25",
       arrTime: "21:55",
       airtime: "6h 00m",
-      note: "Deadhead (DEL T3 → SIN T2) · 13:25 IST → 21:55 SGT (Wed 30 Dec 26) · 6h 00m",
+      note: "Deadhead (DEL T3 → SIN T2) · 13:25 IST → 21:55 SGT (Sun 03 Jan 27) · 6h 00m",
       crew: {
         captains: ["Arjun Mehta"],
         firstOfficers: ["Vikramaditya Singh"],
@@ -3932,7 +3936,15 @@ const ROSTER = {
       }
     }
   ],
-  "2026-12-31": [
+  "2027-01-04": [
+    {
+      type: "leave",
+      leaveCode: "CL",
+      location: "SIN",
+      note: "Casual Leave · Singapore Visit (04 Jan 27)"
+    }
+  ],
+  "2027-01-05": [
     {
       type: "flight",
       flightNo: "AI 2116",
@@ -3943,7 +3955,8 @@ const ROSTER = {
       depTime: "13:10",
       arrTime: "16:45",
       airtime: "6h 05m",
-      note: "Deadhead (SIN → DEL) · 13:10 SGT (SIN T2) → 16:45 IST (DEL T3) · 6h 05m",
+      showExitIcon: true,
+      note: "Deadhead (SIN T2 → DEL T3) · 13:10 SGT → 16:45 IST (Tue 05 Jan 27) · Arrival in Delhi · 6h 05m",
       crew: {
         captains: ["Pranav Deshmukh"],
         firstOfficers: ["Neha Kulkarni"],
@@ -3954,84 +3967,6 @@ const ROSTER = {
       }
     }
   ],
-  "2027-01-01": [{ type: "off", note: "Rest" }],
-  "2027-01-02": [
-    {
-      type: "flight",
-      flightNo: "AI 302",
-      aircraft: "Boeing 777-300ER (B77W)",
-      dep: "DEL",
-      arr: "SYD",
-      depTime: "01:30",
-      arrTime: "19:45",
-      airtime: "12h 45m",
-      note: "Outbound (DEL → SYD) · 01:30 IST (DEL T3) → 19:45 AEDT (SYD T1) · Sat 02 Jan 27 · 12h 45m",
-      crew: {
-        captains: ["Udit Thapar", "Vikramaditya Singh"],
-        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
-        cabin: [
-          "Ananya Sharma", "Priya Nair", "Riya Kapoor", "Kavya Menon", "Meera Iyer",
-          "Neha Verma", "Aditi Kulkarni", "Rohan Malhotra", "Kabir Joshi", "Aryan Patel"
-        ]
-      }
-    },
-    {
-      type: "layover",
-      location: "Rydges Sydney Central",
-      hotel: { name: "Rydges Sydney Central", checkIn: "20:00 AEDT" },
-      start: "20:00",
-      note: "Airport check-in & layover starts ~20:00 AEDT · Rydges Sydney Central"
-    }
-  ],
-  "2027-01-03": [
-    {
-      type: "layover",
-      location: "Rydges Sydney Central",
-      hotel: { name: "Rydges Sydney Central", checkIn: "20:00 (02 Jan)", checkOut: "20:30 AEDT" },
-      duration: "25h 30m",
-      note: "Hotel check-out 20:30 AEDT · Layover: 25h 30m (02 Jan 20:00 → 03 Jan Report 21:30 AEDT)"
-    },
-    {
-      type: "flight",
-      flightNo: "AIC 301",
-      aircraft: "Boeing 777-300ER (B77W)",
-      dep: "SYD",
-      arr: "DEL",
-      depTime: "22:30",
-      arrTime: "06:10+1",
-      airtime: "13h 10m",
-      note: "Return (SYD → DEL) · 22:30 AEDT (SYD T1, Sun 03 Jan 27) → 06:10 IST (+1 day, Mon 04 Jan 27, DEL T3) · 13h 10m",
-      crew: {
-        captains: ["Udit Thapar", "Vikramaditya Singh"],
-        firstOfficers: ["Rishabh Tripathi", "Amrit Kaur"],
-        cabin: [
-          "Ananya Sharma", "Priya Nair", "Riya Kapoor", "Kavya Menon", "Meera Iyer",
-          "Neha Verma", "Aditi Kulkarni", "Rohan Malhotra", "Kabir Joshi", "Aryan Patel"
-        ]
-      }
-    }
-  ],
-  "2027-01-04": [
-    {
-      type: "flight",
-      flightNo: "AIC 301",
-      aircraft: "Boeing 777-300ER (B77W)",
-      dep: "SYD",
-      arr: "DEL",
-      arrTime: "06:10",
-      airtime: "13h 10m",
-      continuation: true,
-      continuesFrom: "2027-01-03",
-      showExitIcon: true,
-      note: "Arrival at Indira Gandhi International Airport (DEL Terminal 3) · 06:10 IST · Continued from 03 Jan"
-    },
-    {
-      type: "off",
-      start: "06:10",
-      note: "Post-flight mandatory FTL rest"
-    }
-  ],
-  "2027-01-05": [{ type: "off", note: "Rest" }],
   "2027-01-06": [{ type: "off", note: "Rest" }],
   "2027-01-07": [
     {
@@ -4939,9 +4874,9 @@ const CHATS = [
     name: "Swati Rawat",
     initials: "SR",
     photo: "https://media.licdn.com/dms/image/v2/D5603AQE8z-enSqcCYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1731760067163?e=2147483647&v=beta&t=c_TGNiJSjUIPUFYRzoNw845BgcKg0MwPYq4znNIVpnk",
-    preview: "Thanks swati.",
-    time: "06:02 PM",
-    date: "29 Dec 2026"
+    preview: "Thanks swati a lot.",
+    time: "06:03 PM",
+    date: "30 Dec 2026"
   },
   {
     name: "Anny Divya",
@@ -5223,7 +5158,16 @@ const CHAT_MESSAGES = [
     {"direction": "incoming", "text": "Sure, i will give you the subscription tomorrow. Good night.", "time": "12:04 AM", "date": "29 Dec 2026"},
     {"direction": "incoming", "text": "Hey captain", "time": "05:20 PM"},
     {"direction": "incoming", "text": "Just given you to the access of IGPs in your mail. kindly check your myAI and inbox.", "time": "05:20 PM"},
-    {"direction": "outgoing", "text": "Thanks swati.", "time": "06:02 PM"}
+    {"direction": "outgoing", "text": "Thanks swati.", "time": "06:02 PM"},
+    {"direction": "outgoing", "text": "Hey swati what is this going on with Singapore.", "time": "04:59 PM", "date": "30 Dec 2026"},
+    {"direction": "incoming", "text": "I don't know yaar captain.", "time": "05:02 PM"},
+    {"direction": "incoming", "text": "This is internal.", "time": "05:03 PM"},
+    {"direction": "outgoing", "text": "Well on lieu of TBD please mark leave. I want holiday leaves.", "time": "05:04 PM"},
+    {"direction": "incoming", "text": "🤣 I can understand but not possible.", "time": "05:07 PM"},
+    {"direction": "outgoing", "text": "No swati it is in return of this inconvenience.", "time": "05:11 PM"},
+    {"direction": "incoming", "text": "Okay let me see.", "time": "05:14 PM"},
+    {"direction": "incoming", "text": "Done captain enjoy. Happy new year🌻😊", "time": "05:41 PM"},
+    {"direction": "outgoing", "text": "Thanks swati a lot.", "time": "06:03 PM"}
   ],
   [
     { direction: "incoming", text: "Hey Rishabh hope you are doing well. I have told amrit for flight planning for AIC185.", time: "11:02 AM", date: "27 Sep 2026" },
@@ -5972,6 +5916,8 @@ function renderUpcomingDuties(){
     const dutyIcon = scheduleImageIcon(duty, "crew-agenda-duty-icon");
     if (dutyIcon){
       row.querySelector(".crew-agenda-icon").innerHTML = dutyIcon;
+    } else if (duty.emoji){
+      row.querySelector(".crew-agenda-icon").innerHTML = `<span style="font-size:16px; line-height:1;" aria-hidden="true">${duty.emoji}</span>`;
     } else {
       const icon = row.querySelector(".crew-agenda-icon i");
       const iconClass = duty.leaveCode === "SL" ? "fa-kit-medical" : (duty.type === "flight" ? "fa-plane" : (meta.icon || "fa-calendar-check"));
@@ -6138,7 +6084,9 @@ function buildCalendarGrid(monthDate, opts){
         iconHtml = `<i class="fa-solid fa-circle cal-ico" style="color:#DC2626;font-size:11px;" aria-hidden="true"></i>`;
         codeHtml = `<span class="cal-code">TBD</span>`;
       } else if (primary.type === "leave"){
-        iconHtml = `<i class="fa-solid ${primary.leaveCode === "SL" ? "fa-kit-medical medical-red" : "fa-umbrella-beach leave-amber"} cal-ico" aria-hidden="true"></i>`;
+        iconHtml = primary.emoji
+          ? `<span class="cal-ico" style="font-size:15px; line-height:1;" aria-hidden="true">${primary.emoji}</span>`
+          : `<i class="fa-solid ${primary.leaveCode === "SL" ? "fa-kit-medical medical-red" : "fa-umbrella-beach leave-amber"} cal-ico" aria-hidden="true"></i>`;
         codeHtml = `<span class="cal-code">${primary.leaveCode || "CL"}</span>`;
       } else { // off / rest
         iconHtml = `<i class="fa-solid fa-star star-pink cal-ico" aria-hidden="true"></i>`;
@@ -6784,7 +6732,9 @@ function renderFlightPairingSheet(dateStr){
     const isPending = item.type === "pending";
 
     let iconContent = `<i class="fa-solid ${meta.icon}" style="color:${(isUrgent || isPending) ? '#DC2626' : meta.fg}; font-size:${isPending ? '12px' : '18px'};"></i>`;
-    if (item.iconUrl) {
+    if (item.emoji) {
+      iconContent = `<span style="font-size:19px; line-height:1;" aria-hidden="true">${escapeChatText(item.emoji)}</span>`;
+    } else if (item.iconUrl) {
       iconContent = `<img src="${item.iconUrl}" alt="${escapeChatText(item.type)}" style="width:22px;height:20px;object-fit:contain;display:block;">`;
     }
 
